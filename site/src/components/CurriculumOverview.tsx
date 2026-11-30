@@ -20,7 +20,7 @@ export const CurriculumOverview: React.FC<CurriculumOverviewProps> = ({
   modules,
   completedLessons,
   onSelectLesson,
-  onNavigate,
+  onNavigate: _onNavigate,
 }) => {
   const coreModules = modules.filter((m) => m.track !== 'exam');
   const totalLessons = coreModules.reduce((acc, m) => acc + m.lessons.length, 0);
@@ -28,7 +28,6 @@ export const CurriculumOverview: React.FC<CurriculumOverviewProps> = ({
     (acc, m) => acc + m.lessons.filter((l) => completedLessons.includes(l.slug)).length,
     0
   );
-  const progressPercent = totalLessons > 0 ? Math.round((completedCount / totalLessons) * 100) : 0;
 
   return (
     <div className="space-y-12 py-6 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
@@ -61,10 +60,13 @@ export const CurriculumOverview: React.FC<CurriculumOverviewProps> = ({
             <ArrowRight className="w-4 h-4 ml-2" />
           </Button>
 
-          <Button variant="outline" size="lg" onClick={() => onNavigate('dashboard')} className="w-full sm:w-auto">
+          <a
+            href="https://learn.karmatix.in/roadmaps/dotnet/"
+            className="inline-flex w-full items-center justify-center rounded-xl border border-slate-700 px-5 py-3 text-sm font-semibold text-slate-200 transition-colors hover:border-slate-500 hover:text-white sm:w-auto"
+          >
             <Award className="w-4 h-4 mr-2 text-violet-500" />
-            Learning Dashboard ({progressPercent}%)
-          </Button>
+            See the full .NET roadmap
+          </a>
         </div>
 
         {/* Trust Badges */}
