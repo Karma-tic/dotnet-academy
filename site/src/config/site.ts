@@ -4,7 +4,7 @@ export const siteConfig = {
   name: "Karmatix .NET Academy",
   shortName: "Karmatix .NET",
   tagline: "Learn .NET the clear way.",
-  description: "A commercial-grade, production-tested educational platform for learning modern C# 14 and .NET 10 LTS.",
+  description: "A free course on .NET as a platform: runtime, tooling, data, web backends, architecture, and shipping and running services in production. Verified on .NET 10 LTS and C# 14.",
   publisher: "Karmatix",
   publisherUrl: "https://karmatix.in",
   contactEmail: "hello@karmatix.in",

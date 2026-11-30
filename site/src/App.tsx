@@ -5,7 +5,7 @@ import { Sidebar } from './components/Sidebar';
 import { LessonView } from './components/LessonView';
 import { CurriculumOverview } from './components/CurriculumOverview';
 import { useProgress } from './hooks/useProgress';
-import { allLessons, modulesData, searchIndex } from './content/lessons/allLessons';
+import { allLessons, coreLessons, modulesData, searchIndex } from './content/lessons/allLessons';
 import confetti from 'canvas-confetti';
 import { RoadmapView, type RoadmapData } from './components/RoadmapView';
 import { roadmap } from './content/roadmap.generated';
@@ -205,8 +205,10 @@ export function App() {
   const prevLesson = currentIndex > 0 ? allLessons[currentIndex - 1] : undefined;
   const nextLesson = currentIndex < allLessons.length - 1 ? allLessons[currentIndex + 1] : undefined;
 
-  const totalLessons = allLessons.length;
-  const progressPercent = totalLessons > 0 ? Math.round((state.completedLessons.length / totalLessons) * 100) : 0;
+  // Progress and the certificate are based on the main platform course; the exam track is optional.
+  const totalLessons = coreLessons.length;
+  const completedCoreCount = coreLessons.filter((l) => state.completedLessons.includes(l.slug)).length;
+  const progressPercent = totalLessons > 0 ? Math.round((completedCoreCount / totalLessons) * 100) : 0;
 
   return (
     <div className="min-h-screen flex flex-col overflow-x-clip bg-slate-950 text-slate-100">
@@ -318,7 +320,7 @@ export function App() {
                 <GlossaryView />
               ) : activeView === 'planner' ? (
                 <StudyPlanner
-                  completedCount={state.completedLessons.length}
+                  completedCount={completedCoreCount}
                   totalLessons={totalLessons}
                   plannerState={state.planner}
                   onUpdatePlanner={updatePlanner}

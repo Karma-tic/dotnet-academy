@@ -73,7 +73,7 @@ export const LearningPathsView: React.FC<LearningPathsViewProps> = ({
             </h2>
           </div>
           <p className="text-xs text-slate-400 max-w-sm">
-            Click any career node below to jump directly into the corresponding curriculum module and code labs.
+            Click any career node below to jump directly into the corresponding part of the course.
           </p>
         </div>
 
@@ -250,7 +250,7 @@ export const LearningPathsView: React.FC<LearningPathsViewProps> = ({
                           {milestone.title}
                         </h4>
                         <p className="text-xs text-slate-500 dark:text-slate-400">
-                          Modules: {milestone.moduleIds.map((id) => `Module ${id}`).join(', ')} • {milestone.recommendedDurationHours}h estimated
+                          Parts: {milestone.moduleIds.map((id) => modules.find((m) => m.id === id)?.shortLabel || `Part ${id}`).join(', ')} • {milestone.recommendedDurationHours}h estimated
                         </p>
                       </div>
                     </div>
@@ -290,7 +290,7 @@ export const LearningPathsView: React.FC<LearningPathsViewProps> = ({
                         ) : (
                           <Circle className="w-3 h-3 text-slate-400" />
                         )}
-                        <span>M{mod.id}: {mod.title}</span>
+                        <span>{mod.shortLabel || `M${mod.id}`}: {mod.title}</span>
                       </button>
                     ))}
                   </div>

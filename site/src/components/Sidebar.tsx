@@ -14,6 +14,10 @@ export interface ModuleMeta {
   title: string;
   description: string;
   lessons: LessonMeta[];
+  /** Display label such as "Part 3" or "Optional". */
+  shortLabel?: string;
+  /** Core platform path or the optional exam and interview track. */
+  track?: 'core' | 'exam';
 }
 
 export interface SidebarProps {
@@ -78,7 +82,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
         <div className="p-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
           <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
             <Layers className="w-4 h-4 text-violet-500" />
-            <span>Modules (0 – 11)</span>
+            <span>Course Parts</span>
           </div>
           <div className="flex items-center gap-2">
             <span className="text-xs font-medium text-slate-500 bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded-full">
@@ -144,7 +148,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                       <span className="truncate">{lesson.title}</span>
                     </div>
                     <span className="text-[10px] text-slate-400 font-mono shrink-0">
-                      M{lesson.module}
+                      {lesson.module === 11 ? 'OPT' : `P${lesson.module}`}
                     </span>
                   </button>
                 );
@@ -171,7 +175,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 >
                   <div className="flex items-center gap-2.5 min-w-0 pr-2">
                     <span className="text-xs font-bold text-violet-600 dark:text-violet-400 shrink-0">
-                      M{mod.id}
+                      {mod.shortLabel || `M${mod.id}`}
                     </span>
                     <span className="text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-200 truncate">
                       {mod.title}

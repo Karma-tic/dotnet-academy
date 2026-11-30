@@ -1,3 +1,5 @@
+import { interviewQuestions } from '../content/career/interviewQuestions';
+import { mockTests } from '../content/career/mockTests';
 import React from 'react';
 import { CheckCircle2, ArrowRight, Award, Sparkles } from 'lucide-react';
 import { Card } from './ui/Card';
@@ -20,8 +22,12 @@ export const CurriculumOverview: React.FC<CurriculumOverviewProps> = ({
   onSelectLesson,
   onNavigate,
 }) => {
-  const totalLessons = modules.reduce((acc, m) => acc + m.lessons.length, 0);
-  const completedCount = completedLessons.length;
+  const coreModules = modules.filter((m) => m.track !== 'exam');
+  const totalLessons = coreModules.reduce((acc, m) => acc + m.lessons.length, 0);
+  const completedCount = coreModules.reduce(
+    (acc, m) => acc + m.lessons.filter((l) => completedLessons.includes(l.slug)).length,
+    0
+  );
   const progressPercent = totalLessons > 0 ? Math.round((completedCount / totalLessons) * 100) : 0;
 
   return (
@@ -39,7 +45,7 @@ export const CurriculumOverview: React.FC<CurriculumOverviewProps> = ({
             Learn .NET <span className="block sm:inline text-violet-600 dark:text-violet-400">the clear way.</span>
           </h1>
           <p className="text-sm sm:text-lg md:text-xl text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl mx-auto">
-            A commercial-grade educational curriculum by <strong className="text-slate-900 dark:text-white">Karmatix</strong>. From absolute beginner to job-ready software engineer: C# 14, ASP.NET Core, EF Core, Docker, and production capstones.
+            A free course by <strong className="text-slate-900 dark:text-white">Karmatix</strong> on .NET as a platform: how the runtime works, the SDK and tooling, data and web backends, architecture, and how real teams ship and run .NET services.
           </p>
         </div>
 
@@ -51,7 +57,7 @@ export const CurriculumOverview: React.FC<CurriculumOverviewProps> = ({
             onClick={() => onSelectLesson(modules[0]?.lessons[0]?.slug || '')}
             className="w-full sm:w-auto shadow-md hover:shadow-violet-500/20"
           >
-            Start Module 0 (Start Here)
+            Start Part 1: Meet .NET
             <ArrowRight className="w-4 h-4 ml-2" />
           </Button>
 
@@ -65,9 +71,9 @@ export const CurriculumOverview: React.FC<CurriculumOverviewProps> = ({
         <div className="pt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 max-w-3xl mx-auto text-left">
           {[
             { label: 'Compilable Projects', val: '100% Tested', desc: 'Every code sample builds with -warnaserror' },
-            { label: 'Interview Q&A', val: '200+ Questions', desc: 'Curated model answers & 6 timed mock exams' },
+            { label: 'Hands-on Tasks', val: 'Every Lesson', desc: 'Real tools: dotnet CLI, Docker, EF Core, CI' },
             { label: 'Zero-Trackers', val: 'DPDP Act', desc: '100% private, local browser storage only' },
-            { label: 'Cloud Ready', val: '7 Capstones', desc: 'Real SQLite, Docker, and Azure architectures' },
+            { label: 'Optional Interview Prep', val: `${interviewQuestions.length} Q&As`, desc: `${mockTests.length} timed mock tests in the Career Hub` },
           ].map((item, idx) => (
             <div key={idx} className="p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 space-y-1">
               <span className="text-[10px] uppercase font-bold tracking-wider text-slate-500 dark:text-slate-400 block">{item.label}</span>
@@ -83,10 +89,10 @@ export const CurriculumOverview: React.FC<CurriculumOverviewProps> = ({
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 dark:border-slate-800 pb-4">
           <div>
             <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
-              Curriculum Modules (0 – 11)
+              Course Parts
             </h2>
             <p className="text-xs text-slate-500">
-              Structured sequentially from zero programming knowledge to job-ready architecture.
+              Organised around the platform: from what .NET is and how it runs, to shipping and operating services in production. The exam and interview track is optional.
             </p>
           </div>
           <span className="text-xs font-semibold px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
@@ -105,7 +111,7 @@ export const CurriculumOverview: React.FC<CurriculumOverviewProps> = ({
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-bold text-violet-600 dark:text-violet-400">
-                      Module {mod.id}
+                      {mod.shortLabel || `Module ${mod.id}`}
                     </span>
                     {isCompleted ? (
                       <Badge variant="success">Completed ✓</Badge>
@@ -158,7 +164,7 @@ export const CurriculumOverview: React.FC<CurriculumOverviewProps> = ({
                         onClick={() => onSelectLesson(mod.lessons[0].slug)}
                         className="text-violet-600 dark:text-violet-400 p-0 hover:bg-transparent"
                       >
-                        Open Module &rarr;
+                        Open Part &rarr;
                       </Button>
                     )}
                   </div>

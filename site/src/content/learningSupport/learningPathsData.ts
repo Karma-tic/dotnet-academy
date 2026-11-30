@@ -35,33 +35,33 @@ export const learningPathsData: LearningPath[] = [
     difficulty: 'Beginner',
     colorBadge: 'violet',
     description: 'The premier enterprise pathway. Takes you from fundamental C# syntax through database modeling with EF Core, dependency injection, repository & CQRS patterns, security, validation, and production API design.',
-    targetModules: [0, 1, 2, 3, 4, 5, 8],
+    targetModules: [1, 2, 3, 4, 5, 6, 8],
     milestones: [
       {
         week: 1,
         title: 'Core Runtime & C# 14 Foundations',
-        moduleIds: [0, 1],
+        moduleIds: [1, 3, 4],
         deliverable: 'CLI Task Manager with record types, pattern matching, and nullable reference types.',
         recommendedDurationHours: 12
       },
       {
         week: 2,
         title: 'Object-Oriented Design & LINQ Proficiency',
-        moduleIds: [2, 3],
+        moduleIds: [2, 4],
         deliverable: 'In-memory financial reporting calculator powered by deferred LINQ queries and custom extension methods.',
         recommendedDurationHours: 14
       },
       {
         week: 4,
         title: 'Entity Framework Core & Database Architecture',
-        moduleIds: [4],
+        moduleIds: [5],
         deliverable: 'Relational SQLite / SQL Server store with Code-First migrations, AsNoTracking optimization, and foreign keys.',
         recommendedDurationHours: 16
       },
       {
         week: 6,
         title: 'ASP.NET Core Web APIs & Security',
-        moduleIds: [5],
+        moduleIds: [6],
         deliverable: 'Production REST API with JWT bearer tokens, rate limiting, FluentValidation, and Swagger / OpenAPI schemas.',
         recommendedDurationHours: 16
       },
@@ -94,26 +94,26 @@ export const learningPathsData: LearningPath[] = [
     difficulty: 'Intermediate',
     colorBadge: 'emerald',
     description: 'Designed for developers who want to ship modern reactive single-page applications (SPA) and server-rendered web portals entirely using C#, ASP.NET Core, and Microsoft Blazor.',
-    targetModules: [0, 1, 2, 3, 4, 5, 6, 8],
+    targetModules: [1, 2, 3, 4, 5, 6, 8],
     milestones: [
       {
         week: 2,
         title: 'C# 14 & Async Programming Foundations',
-        moduleIds: [0, 1, 2],
+        moduleIds: [1, 3, 4],
         deliverable: 'Console application demonstrating Async/Await and cancellation token propagation.',
         recommendedDurationHours: 15
       },
       {
         week: 4,
         title: 'Relational Data Modeling with EF Core',
-        moduleIds: [3, 4],
+        moduleIds: [2, 4, 5],
         deliverable: 'E-commerce schema with product catalogs, shopping carts, and migrations.',
         recommendedDurationHours: 16
       },
       {
         week: 7,
         title: 'Backend API & Front-End UI Architecture',
-        moduleIds: [5, 6],
+        moduleIds: [6],
         deliverable: 'Interactive Blazor WebAssembly or Razor Pages frontend with client-side form validation and state management.',
         recommendedDurationHours: 20
       },
@@ -146,12 +146,12 @@ export const learningPathsData: LearningPath[] = [
     difficulty: 'Advanced',
     colorBadge: 'amber',
     description: 'Focuses on taking enterprise .NET services into production: multi-stage Docker builds, health checks, OpenTelemetry logging and metrics, GitHub Actions automation, and deployment to free cloud tiers.',
-    targetModules: [4, 5, 7, 8, 9, 10, 11],
+    targetModules: [5, 6, 7, 8, 9, 10, 11],
     milestones: [
       {
         week: 2,
         title: 'Enterprise APIs, Middleware & Validation',
-        moduleIds: [5, 8],
+        moduleIds: [6, 8],
         deliverable: 'Hardened ASP.NET Core service with rate-limiting, CORS, and centralized exception handling.',
         recommendedDurationHours: 14
       },
@@ -165,7 +165,7 @@ export const learningPathsData: LearningPath[] = [
       {
         week: 8,
         title: 'CI/CD Automation & GitHub Actions Gateways',
-        moduleIds: [9, 10],
+        moduleIds: [9, 11],
         deliverable: 'Automated GitHub Actions workflow building .NET 10 solution, running tests, and publishing container images.',
         recommendedDurationHours: 16
       },
@@ -198,26 +198,26 @@ export const learningPathsData: LearningPath[] = [
     difficulty: 'Intermediate',
     colorBadge: 'purple',
     description: 'Designed for engineers with upcoming company exams, campus placements, or technical interviews. Focuses exclusively on high-frequency questions: value vs reference types, boxing/unboxing, garbage collection, async traps, and system design.',
-    targetModules: [1, 2, 3, 4, 5, 8],
+    targetModules: [2, 4, 5, 6, 8],
     milestones: [
       {
         week: 1,
         title: 'C# Internals, Memory & Type System',
-        moduleIds: [1, 2],
+        moduleIds: [4],
         deliverable: 'Master value vs ref types, ref struct, ReadOnlySpan<char>, boxing overhead, and garbage collection generations.',
         recommendedDurationHours: 15
       },
       {
         week: 2,
         title: 'LINQ Query Optimization & EF Core Traps',
-        moduleIds: [3, 4],
+        moduleIds: [2, 4, 5],
         deliverable: 'Conquer N+1 queries, AsNoTracking, split queries, deferred execution, and IEnumerable vs IQueryable.',
         recommendedDurationHours: 15
       },
       {
         week: 3,
         title: 'Async/Await, Concurrency & ASP.NET Core Lifecycle',
-        moduleIds: [5, 8],
+        moduleIds: [6, 8],
         deliverable: 'Explain DI lifecycles (Transient vs Scoped vs Singleton), Deadlocks, Task.WhenAll vs Parallel.ForEach.',
         recommendedDurationHours: 18
       },
@@ -231,7 +231,7 @@ export const learningPathsData: LearningPath[] = [
     ],
     capstoneProject: {
       title: 'Interview Mastery & Coding Portfolio',
-      description: 'Verified completion of 200+ technical Q&As, 3 timed mock interview examinations, and Clean Architecture capstones.',
+      description: 'Verified completion of the interview Q&A bank, 3 timed mock interview examinations, and Clean Architecture capstones.',
       repoDirectory: 'site/src/content/career'
     },
     jobRoles: [

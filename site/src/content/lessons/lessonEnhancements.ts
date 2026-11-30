@@ -80,7 +80,7 @@ export const lessonEnhancementsMap: Record<string, LessonEnhancement> = {
   },
 };
 
-export function getLessonEnhancement(slug: string, summary: string, title: string): LessonEnhancement {
+export function getLessonEnhancement(slug: string, summary: string, _title: string): LessonEnhancement {
   if (lessonEnhancementsMap[slug]) {
     return lessonEnhancementsMap[slug];
   }
@@ -89,7 +89,8 @@ export function getLessonEnhancement(slug: string, summary: string, title: strin
   return {
     eli5: `In plain words: ${summary} We strip away the complicated terminology so you can build mental models first, then master the code with confidence.`,
     didYouKnow: `C# was designed to balance the blistering performance of C++ with the safety and developer happiness of high-level languages. It powers everything from indie games in Unity to the world's most mission-critical financial networks.`,
-    examAlert: `Placement Exam Watch: Companies frequently test fundamentals of "${title}" in technical multiple-choice rounds. Focus on memory lifecycle, type constraints, and real-world edge cases.`,
+    // No generic filler: the optional exam section is hidden unless a lesson has a real exam note.
+    examAlert: '',
     sandboxUrl: 'https://dotnetfiddle.net/',
   };
 }
