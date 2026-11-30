@@ -8,12 +8,11 @@ export interface FooterProps {
 }
 
 const links = [
-  { id: 'home', label: 'Roadmap' },
+  { id: 'home', label: 'Course' },
   { id: 'projects', label: 'Projects' },
   { id: 'exam-prep', label: 'Interview prep' },
   { id: 'cheatsheets', label: 'Cheat sheets' },
   { id: 'practice', label: 'Daily practice' },
-  { id: 'course', label: 'Notes' },
   { id: 'glossary', label: 'Glossary' },
   { id: 'free-tiers', label: 'Free cloud tiers' },
 ];
@@ -23,11 +22,12 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => (
     <div className="mx-auto flex max-w-6xl flex-col gap-8 px-4 py-10 sm:px-6 md:flex-row md:items-start md:justify-between">
       <div className="max-w-sm">
         <p className="inline-flex items-center gap-2 font-semibold text-slate-100">
-          <BrandIcon icon={siDotnet} className="h-5 w-5" color="#b39dfc" />.NET roadmap by Karmatix
+          <BrandIcon icon={siDotnet} className="h-5 w-5" color="#b39dfc" />.NET Academy by Karmatix
         </p>
         <p className="mt-2 text-sm leading-relaxed text-slate-500">Free, no sign-up. Your progress stays in this browser.</p>
         <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm">
-          <a href="https://learn.karmatix.in/roadmaps/" className="inline-flex min-h-9 items-center text-ember underline-offset-4 hover:underline">All stack roadmaps</a>
+          <a href="https://learn.karmatix.in/roadmaps/dotnet/" className="inline-flex min-h-9 items-center text-ember underline-offset-4 hover:underline">.NET roadmap</a>
+          <a href="https://learn.karmatix.in/roadmaps/" className="inline-flex min-h-9 items-center text-slate-400 underline-offset-4 hover:text-slate-100 hover:underline">All stack roadmaps</a>
           <a href="https://ko-fi.com/karmatix" className="inline-flex min-h-9 items-center text-slate-400 underline-offset-4 hover:text-slate-100 hover:underline">Support on Ko-fi</a>
         </p>
       </div>
