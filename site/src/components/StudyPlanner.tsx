@@ -36,11 +36,11 @@ export const StudyPlanner: React.FC<StudyPlannerProps> = ({
   ];
 
   const milestones = [
-    { day: Math.round(targetDays * 0.15), title: 'Milestone 1: C# Syntax, OOP & Collections', module: 'Modules 0, 1 & 2' },
-    { day: Math.round(targetDays * 0.35), title: 'Milestone 2: LINQ, Async/Await & EF Core', module: 'Modules 3 & 4' },
-    { day: Math.round(targetDays * 0.60), title: 'Milestone 3: ASP.NET Core Web APIs & Security', module: 'Modules 5 & 6' },
-    { day: Math.round(targetDays * 0.80), title: 'Milestone 4: Clean Architecture, Testing & DevOps', module: 'Modules 7, 8 & 9' },
-    { day: targetDays, title: 'Milestone 5: Capstones Completed & Interview Ready', module: 'Modules 10 & 11' },
+    { day: Math.round(targetDays * 0.15), title: 'Milestone 1: The Platform, the Runtime & the Toolchain', module: 'Parts 1, 2 & 3' },
+    { day: Math.round(targetDays * 0.35), title: 'Milestone 2: Reading C# & Working with Data', module: 'Parts 4 & 5' },
+    { day: Math.round(targetDays * 0.60), title: 'Milestone 3: ASP.NET Core Web Backends & Security', module: 'Part 6' },
+    { day: Math.round(targetDays * 0.80), title: 'Milestone 4: Architecture, Testing, Shipping & Observability', module: 'Parts 7, 8 & 9' },
+    { day: targetDays, title: 'Milestone 5: Capstones Complete (plus optional interview prep)', module: 'Part 10 & Optional Track' },
   ];
 
   return (

@@ -45,8 +45,8 @@ app.MapGet("/api/v1/health", () => Results.Ok(new
       samplePath: 'Module05_AspNetCore/MinimalApiDemo'
     },
     walkthrough: [
-      { step: 'Study Theory with Depth', detail: 'Review the 200+ interview Q&A in the Career Hub section, focusing on WHY things work.' },
-      { step: 'Solve Coding Katas', detail: 'Practice the 50+ coding problems on strings, arrays, and LINQ.' },
+      { step: 'Study Theory with Depth', detail: 'Review the interview Q&A in the Career Hub section, focusing on WHY things work.' },
+      { step: 'Solve Coding Katas', detail: 'Practice the 52 coding problems on strings, arrays, and LINQ.' },
       { step: 'Complete Timed Mock Tests', detail: 'Take the 6 timed mock tests to build test-taking speed.' },
       { step: 'Showcase Live Capstones', detail: 'Deploy at least 2 capstones with public URLs and green CI badges.' }
     ],

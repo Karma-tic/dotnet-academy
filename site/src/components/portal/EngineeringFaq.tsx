@@ -17,7 +17,7 @@ const FAQS: FaqItem[] = [
   },
   {
     q: 'Do you offer job placement guarantees?',
-    a: 'No fake guarantees. We do not sell inflated placement marketing. Instead, we teach rigorous systems engineering fundamentals, provide 200+ battle-tested technical interview questions, 6 timed mock tests, and real GitHub capstones that demonstrate clear engineering competence.',
+    a: 'No fake guarantees. We do not sell inflated placement marketing. Instead, we teach rigorous systems engineering fundamentals, provide an optional interview Q&A bank, 6 timed mock tests, and real GitHub capstones that demonstrate clear engineering competence.',
   },
   {
     q: 'Can my company sponsor my tuition?',

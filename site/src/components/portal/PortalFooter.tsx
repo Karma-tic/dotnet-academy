@@ -130,7 +130,7 @@ export const PortalFooter: React.FC<PortalFooterProps> = ({
                   onClick={onEnterDotNetCourse}
                   className="hover:text-[#9b7ff7] transition-colors text-left"
                 >
-                  200+ Interview Q&A Hub
+                  Interview Q&A Hub
                 </button>
               </li>
               <li>

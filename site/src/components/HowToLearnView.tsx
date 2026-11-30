@@ -84,7 +84,7 @@ export const HowToLearnView: React.FC<HowToLearnViewProps> = ({ onNavigateToCurr
               <span>Ready to write code?</span>
             </div>
             <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-              Put these principles into action starting with Module 0 fundamentals.
+              Put these principles into action starting with Part 1 of the course.
             </p>
             <Button
               variant="primary"

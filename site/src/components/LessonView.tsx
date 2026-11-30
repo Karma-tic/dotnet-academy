@@ -27,6 +27,8 @@ import { Quiz, QuizQuestion } from './ui/Quiz';
 import { RichTextRenderer } from './ui/RichTextRenderer';
 import { siteConfig } from '../config/site';
 import { getLessonEnhancement } from '../content/lessons/lessonEnhancements';
+import { PlatformLens } from '../content/lessons/platformTypes';
+import { PlatformInsightSections, PlatformTaskSection } from './PlatformLensSections';
 
 export interface LessonContent {
   slug: string;
@@ -56,13 +58,19 @@ export interface LessonContent {
   };
   walkthrough: { step: string; detail: string }[];
   commonMistakes: { mistake: string; whyItFails: string; fix: string }[];
-  practiceTask: {
+  practiceTask?: {
     title: string;
     task: string;
     hints: string[];
     solutionCode: string;
   };
   quiz: QuizQuestion[];
+  /** Platform lens: under the hood, at work, trade-offs, hands-on platform task. */
+  lens?: PlatformLens;
+  /** Module number from the original (pre-restructure) curriculum. */
+  originalModule?: number;
+  /** Short label for the part this lesson belongs to, e.g. "Part 3". */
+  partLabel?: string;
   eli5Explanation?: string;
   didYouKnow?: string;
   examAlert?: string;
@@ -128,7 +136,7 @@ export const LessonView: React.FC<LessonViewProps> = ({
   const issueUrl = `${siteConfig.repoUrl}/issues/new?title=[Content Issue] ${encodeURIComponent(
     lesson.title
   )}&body=${encodeURIComponent(
-    `Lesson: ${lesson.title} (${lesson.slug})\nModule: ${lesson.module}\n\nDescription of defect or suggestion:\n`
+    `Lesson: ${lesson.title} (${lesson.slug})\nPart: ${lesson.partLabel || lesson.module}\n\nDescription of defect or suggestion:\n`
   )}`;
 
   const handleOpenJargon = () => {
@@ -146,18 +154,26 @@ export const LessonView: React.FC<LessonViewProps> = ({
   };
 
   // Table of Contents anchors
+  const lens = lesson.lens;
+  const isCSharp = lesson.codeSnippet.language === 'csharp';
   const tocItems = [
-    { id: 'goal', label: '1. Goal & Objectives' },
-    { id: 'explanation', label: '2. Simple Explanation' },
-    { id: 'analogy', label: '3. Real-World Analogy' },
-    { id: 'trivia', label: '4. Mind Blown Trivia' },
-    { id: 'code-example', label: '5. Clean Code Example' },
-    { id: 'walkthrough', label: '6. Step-by-Step Breakdown' },
-    { id: 'common-mistakes', label: '7. Common Traps & Fixes' },
-    { id: 'exam-alert', label: '8. Placement Exam Alert' },
-    { id: 'practice-task', label: '9. Hands-on Practice' },
-    { id: 'concept-quiz', label: '10. Concept Quiz' },
-  ];
+    { id: 'goal', label: 'Goal' },
+    { id: 'explanation', label: 'Simple Explanation' },
+    { id: 'analogy', label: 'Real-World Analogy' },
+    ...(lens
+      ? [
+          { id: 'under-the-hood', label: 'How It Works Under the Hood' },
+          { id: 'at-work', label: 'Where You Meet This at Work' },
+          { id: 'trade-offs', label: 'When to Use It, When Not To' },
+        ]
+      : []),
+    { id: 'code-example', label: 'What It Looks Like in Code' },
+    { id: 'common-mistakes', label: 'Common Traps & Fixes' },
+    ...(lens ? [{ id: 'platform-task', label: 'Try It on the Platform' }] : []),
+    ...(lesson.practiceTask ? [{ id: 'practice-task', label: 'Optional Coding Drill' }] : []),
+    { id: 'concept-quiz', label: 'Check Your Understanding' },
+    ...(examAlertText ? [{ id: 'exam-alert', label: 'Exam & Interview Angle (Optional)' }] : []),
+  ].map((item, i) => ({ ...item, label: `${i + 1}. ${item.label}` }));
 
   return (
     <div className="flex w-full min-h-[calc(100vh-4rem)]">
@@ -171,7 +187,7 @@ export const LessonView: React.FC<LessonViewProps> = ({
                 Course
               </button>
               <span>/</span>
-              <span className="shrink-0">Module {lesson.module}</span>
+              <span className="shrink-0">{lesson.partLabel || `Module ${lesson.module}`}</span>
               <span>/</span>
               <span className="text-slate-900 dark:text-slate-200 font-medium truncate max-w-[150px] sm:max-w-none">
                 {lesson.title}
@@ -235,7 +251,7 @@ export const LessonView: React.FC<LessonViewProps> = ({
             <div className="flex flex-wrap items-center justify-between gap-2.5">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:bg-slate-800 dark:text-slate-300">
-                  M{lesson.module} • Lesson {lesson.order}
+                  {lesson.partLabel || `M${lesson.module}`} • Lesson {lesson.order}
                 </span>
 
                 <span className="flex items-center gap-1 rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-600 dark:bg-slate-800 dark:text-slate-300">
@@ -344,7 +360,7 @@ export const LessonView: React.FC<LessonViewProps> = ({
                       <strong>2. Real-life comparison:</strong> &ldquo;{lesson.analogy.realWorldScenario}&rdquo;
                     </p>
                     <p>
-                      <strong>3. The golden rule for enterprise &amp; exams:</strong> Don&apos;t just memorize syntax. Focus on how memory, threads, and performance behave!
+                      <strong>3. The golden rule:</strong> Don&apos;t memorize syntax. Understand what the runtime, the framework and the server are doing for you, and you can always look the code up.
                     </p>
                   </div>
                 </section>
@@ -406,12 +422,16 @@ export const LessonView: React.FC<LessonViewProps> = ({
                 </div>
               </section>
 
-              {/* 4. 💻 Clean Code Example */}
+              {/* Platform lens: how it works and where it fits */}
+              {lens && <PlatformInsightSections lens={lens} />}
+
+              {/* Code, shown as an illustration of the concept */}
               <section id="code-example" className="space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100">
-                    Clean Code Example
+                    What It Looks Like in Code
                   </h3>
+                  {isCSharp && (
                   <a
                     href={sandboxUrl}
                     target="_blank"
@@ -420,9 +440,13 @@ export const LessonView: React.FC<LessonViewProps> = ({
                     title="Open online C# sandbox (.NET Fiddle / SharpLab)"
                   >
                     <Play className="w-3.5 h-3.5" />
-                    <span>Run in Online Sandbox 🚀</span>
+                    <span>Run in Online Sandbox</span>
                   </a>
+                  )}
                 </div>
+                <p className="text-xs text-slate-500 dark:text-slate-400">
+                  You do not need to memorise this. Read it to recognise the pattern when you meet it in a real project.
+                </p>
                 <CodeBlock
                   code={lesson.codeSnippet.code}
                   language={lesson.codeSnippet.language}
@@ -435,7 +459,7 @@ export const LessonView: React.FC<LessonViewProps> = ({
               {lesson.walkthrough && lesson.walkthrough.length > 0 && (
                 <section id="walkthrough" className="space-y-4">
                   <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100">
-                    Step-by-Step Code Walkthrough
+                    What the Code Is Doing
                   </h3>
                   <div className="space-y-3">
                     {lesson.walkthrough.map((step, idx) => (
@@ -464,7 +488,7 @@ export const LessonView: React.FC<LessonViewProps> = ({
               {lesson.commonMistakes && lesson.commonMistakes.length > 0 && (
                 <section id="common-mistakes" className="space-y-4">
                   <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100">
-                    Common Beginner Mistakes &amp; How to Fix Them
+                    Common Traps &amp; How to Fix Them
                   </h3>
                   <div className="space-y-3">
                     {lesson.commonMistakes.map((item, mIdx) => (
@@ -490,31 +514,22 @@ export const LessonView: React.FC<LessonViewProps> = ({
                 </section>
               )}
 
-              {/* 🚨 Campus & Placement Exam Alert */}
-              <section id="exam-alert" className="p-5 rounded-2xl border-l-4 border-red-500 bg-red-50/60 dark:bg-red-950/30 text-xs sm:text-sm space-y-2">
-                <div className="flex items-center gap-2 text-red-800 dark:text-red-300 font-bold">
-                  <span className="text-base" aria-hidden="true">🚨</span>
-                  <span>Placement Exam Alert (TCS, Infosys, Wipro, AZ-204)</span>
-                </div>
-                <div className="text-slate-800 dark:text-slate-200 leading-relaxed font-normal">
-                  <RichTextRenderer content={examAlertText} />
-                </div>
-              </section>
+              {/* Hands-on task on the real platform */}
+              {lens && <PlatformTaskSection lens={lens} />}
 
-              {/* 7. 🛠️ Hands-on Practice Task */}
+              {/* Optional coding drill, collapsed by default */}
               {lesson.practiceTask && (
-                <section
+                <details
                   id="practice-task"
-                  className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-slate-900 space-y-4"
+                  className="group rounded-2xl border border-slate-200 bg-white p-5 shadow-xs dark:border-slate-800 dark:bg-slate-900"
                 >
-                  <div className="flex items-center justify-between">
-                    <h3 className="text-base font-bold text-slate-900 dark:text-slate-100">
-                      🎯 Hands-on Practice: {lesson.practiceTask.title}
-                    </h3>
-                    <span className="text-xs text-violet-600 dark:text-violet-400 font-semibold">
-                      Coding Drill
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-2">
+                    <span className="text-sm font-bold text-slate-900 dark:text-slate-100">
+                      Optional Coding Drill: {lesson.practiceTask.title}
                     </span>
-                  </div>
+                    <span className="text-xs text-slate-500 dark:text-slate-400 group-open:hidden">Show</span>
+                  </summary>
+                  <div className="mt-4 space-y-4">
 
                   <div className="text-sm text-slate-700 dark:text-slate-300 leading-relaxed font-medium">
                     <RichTextRenderer content={lesson.practiceTask.task} />
@@ -523,7 +538,7 @@ export const LessonView: React.FC<LessonViewProps> = ({
                   {lesson.practiceTask.hints.length > 0 && (
                     <div className="rounded-xl bg-slate-50 p-3.5 text-xs text-slate-600 dark:bg-slate-800/60 dark:text-slate-400 space-y-1">
                       <span className="font-bold text-slate-900 dark:text-slate-200">
-                        💡 Hints:
+                        Hints:
                       </span>
                       <ul className="list-disc pl-5 space-y-1">
                         {lesson.practiceTask.hints.map((hint, hIdx) => (
@@ -554,10 +569,11 @@ export const LessonView: React.FC<LessonViewProps> = ({
                       </div>
                     )}
                   </div>
-                </section>
+                  </div>
+                </details>
               )}
 
-              {/* 8. 🧠 Concept Quiz */}
+              {/* Concept Quiz */}
               <section id="concept-quiz">
                 <Quiz
                   lessonSlug={lesson.slug}
@@ -565,6 +581,23 @@ export const LessonView: React.FC<LessonViewProps> = ({
                   onComplete={(score) => onQuizComplete(score)}
                 />
               </section>
+
+              {/* Exam and interview angle: optional, collapsed */}
+              {examAlertText && (
+                <details
+                  id="exam-alert"
+                  className="group p-5 rounded-2xl border-l-4 border-red-500 bg-red-50/60 dark:bg-red-950/30 text-xs sm:text-sm"
+                >
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-2 text-red-800 dark:text-red-300 font-bold">
+                    <span>Exam &amp; Interview Angle (Optional)</span>
+                    <span className="text-xs font-normal group-open:hidden">Show</span>
+                  </summary>
+                  <div className="mt-3 text-slate-800 dark:text-slate-200 leading-relaxed font-normal">
+                    <RichTextRenderer content={examAlertText} />
+                  </div>
+                </details>
+              )}
+
 
               {/* Ko-fi Chai Support Callout */}
               <div className="flex flex-col sm:flex-row items-center justify-between gap-3 p-4 rounded-xl border border-amber-500/20 bg-amber-500/5 dark:bg-amber-950/20 text-xs">

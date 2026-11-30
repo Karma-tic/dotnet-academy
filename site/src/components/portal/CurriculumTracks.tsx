@@ -30,7 +30,7 @@ const TRACKS: TrackData[] = [
     duration: '12 Weeks (Self-Paced or Guided)',
     cohort: 'Immediate Access / Cohort: 15 Nov',
     prerequisites: ['Basic familiarity with any programming language', 'Curiosity for systems engineering and high-throughput backends'],
-    description: 'Master modern .NET 10 LTS and C# 14 from zero programming to production cloud microservices. Includes 16 compilable solution projects, 200+ interview questions, 6 timed mock exams, and Clean Architecture capstones.',
+    description: 'Master modern .NET 10 LTS and C# 14 from zero programming to production cloud microservices. Includes 16 compilable solution projects, an optional interview track with model answers and 6 timed mock exams, and Clean Architecture capstones.',
     price: 'Free Self-Paced (₹0)',
     emi: 'Guided Cohort Mentorship: ₹14,999 (or ₹1,250/mo)',
     capstoneName: 'Production Microservice: Clean Architecture + Docker',

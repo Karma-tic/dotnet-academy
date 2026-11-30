@@ -3,12 +3,13 @@
 > Published by Karmatix (https://karmatix.in). Target: .NET 10 LTS & C# 14.
 
 ## Overview
-Karmatix .NET Academy is a free, commercial-grade educational curriculum designed to train software engineers from zero programming knowledge to job-ready cloud engineers.
+Karmatix .NET Academy is a free course about .NET as a platform: what it is, how the runtime works, the SDK and tooling, data and web backends, architecture, and how real teams ship and run .NET services. No programming background is assumed.
 
 ## Structure
-- Modules 0 to 11 (C# Fundamentals, OOP, Async/Parallelism, EF Core, ASP.NET Core, Security, Clean Architecture, Docker, DevOps, MAUI/Blazor, Capstones).
+- 10 parts: Meet .NET; How .NET Works Under the Hood; The Toolchain and Project Anatomy; Just Enough C#; Data and Databases; Web Backends with ASP.NET Core; Architecture and Quality; Shipping and Running in Production; Beyond the Web; Capstone Projects. Plus an optional Exam and Interview track.
+- Every core lesson includes how it works under the hood, where you meet it at work, trade-offs, and a hands-on task on the real tools.
 - 16 Tested Compilable Sample Projects in `/samples/KarmatixDotNetAcademy.sln`.
-- Career Hub: 200+ Interview Questions, 50+ Coding Problems, 6 Timed Mock Exams.
+- Optional Career Hub: 33 interview questions with model answers, 52 coding problems, 6 timed mock exams.
 - Certifications Guide: AZ-204, AZ-900, Microsoft Foundational C#, Applied Skills.
 - Free Resource Library: 39 verified official books, documentation, and tools.
 - Privacy & DPDP Act: 100% client-side, zero trackers, zero cookies, local storage only.

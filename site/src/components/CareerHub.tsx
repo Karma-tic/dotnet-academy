@@ -146,18 +146,18 @@ export const CareerHub: React.FC<CareerHubProps> = ({
           Interview prep
         </h1>
         <p className="max-w-2xl text-base leading-relaxed text-slate-400">
-          200+ curated interview Q&amp;A, 50+ coding problems, 6 timed company mock tests, an interactive Big-O calculator, and a 7-day last-minute revision plan.
+          Optional track for placement exams and interviews: {interviewQuestions.length} curated interview Q&amp;As, {codingProblems.length} coding problems, {mockTests.length} timed mock tests, an interactive Big-O calculator, and a 7-day revision plan.
         </p>
 
         {/* Tab Switcher */}
         <div className="flex flex-wrap gap-2 pt-4">
           {[
-            { id: 'qa', label: 'Q&A (200+)', icon: HelpCircle },
+            { id: 'qa', label: `Q&A (${interviewQuestions.length})`, icon: HelpCircle },
             { id: 'mock', label: 'Mock Tests (6)', icon: Clock },
             { id: 'calculator', label: 'Big-O Calculator', icon: Sparkles },
             { id: 'revision', label: '7-Day Revision', icon: Calendar },
             { id: 'capstones', label: 'Capstones', icon: Award },
-            { id: 'coding', label: 'Coding Lab (50+)', icon: Code2 },
+            { id: 'coding', label: `Coding Lab (${codingProblems.length})`, icon: Code2 },
             { id: 'guides', label: 'Playbooks', icon: BookOpen },
           ].map((tab) => {
             const Icon = tab.icon;

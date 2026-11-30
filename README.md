@@ -63,27 +63,25 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 
 ---
 
-## 📚 Curriculum Structure (Modules 0 to 11)
+## 📚 Course Structure
 
-- **Module 0: Start Here**: .NET architecture, CLR, BCL, SDK setup, CLI commands, debugging, and Git.
-- **Module 1: C# Fundamentals**: Variables, types, nullable reference types, switch expressions, collections, and exceptions.
-- **Module 2: Object-Oriented C#**: Encapsulation, inheritance, polymorphism, interfaces, SOLID, and design patterns.
-- **Module 3: Intermediate C#**: LINQ deferred execution, System.Text.Json, async/await state machines, and Span<T>.
-- **Module 4: Databases & Data Access**: SQL fundamentals, ADO.NET internals, EF Core DbContext, migrations, and Dapper.
-- **Module 5: ASP.NET Core Web**: Request pipeline, middleware, DI lifetimes, Minimal APIs, DTOs, and validation.
-- **Module 6: Security**: Authentication vs authorization, PBKDF2 password hashing, JWT bearer tokens, and OWASP Top 10.
-- **Module 7: Architecture & Quality**: Clean Architecture, testing with xUnit and WebApplicationFactory, and Serilog.
-- **Module 8: DevOps & Cloud**: Docker multi-stage builds, non-root user execution, GitHub Actions, and Azure deployment.
-- **Module 9: Desktop & Mobile**: .NET MAUI, WPF, and WinForms objective trade-offs.
-- **Module 10: Career Hub**: 200+ interview Q&A, 50+ coding problems, 6 timed mock exams, resume & salary negotiation guides.
-- **Module 11: Capstone Projects**:
-  1. *Bank & Inventory Console Application*
-  2. *Student Management REST API with EF Core & SQLite*
-  3. *Task Manager Web App with Identity*
-  4. *E-Commerce REST API (Catalog, Cart, Orders, Pagination)*
-  5. *Real-time Chat with SignalR*
-  6. *Background-job & Reporting Worker with Channels*
-  7. *Dockerized Observable Production API on Azure*
+The course teaches **.NET as a platform**, not just C# syntax. Display order is defined in `site/src/content/lessons/structure.ts`; lessons keep their slugs so saved progress keeps working.
+
+| Part | Title | Focus |
+| --- | --- | --- |
+| 1 | Meet .NET | What .NET is, .NET vs Java, Node.js, Go and Python, roles and industries |
+| 2 | How .NET Works Under the Hood | CLR, JIT and tiered compilation, GC, Native AOT, async and the thread pool |
+| 3 | The Toolchain and Project Anatomy | SDK vs runtime, dotnet CLI, solutions, .csproj, NuGet, global.json, LTS vs STS |
+| 4 | Just Enough C# to Read .NET Code | Types and nullability, pattern matching, collections, classes, interfaces, LINQ |
+| 5 | Data and Databases | SQL and ADO.NET, connection pooling, EF Core and migrations, choosing a database |
+| 6 | Web Backends with ASP.NET Core | Kestrel and middleware, DI lifetimes, minimal APIs and ProblemDetails, auth and JWT |
+| 7 | Architecture and Quality | Clean Architecture, unit and integration testing |
+| 8 | Shipping and Running in Production | Docker, CI/CD, hosting and configuration, observability and health checks |
+| 9 | Beyond the Web | WinForms, WPF, .NET MAUI and Blazor trade-offs |
+| 10 | Capstone Projects | Console tool, Student API, containerised production API |
+| Optional | Exam and Interview Track | Interview roadmap, plus the Career Hub (33 Q&As, 52 coding problems, 6 mock tests) and Daily Practice |
+
+Every core lesson includes: goal, simple explanation, analogy, **how it works under the hood**, **where you meet it at work**, **when to use it and when not to**, code as an illustration, common traps, a **hands-on task on the real platform** (dotnet CLI, dotnet-counters, Docker, EF Core tools, CI), an optional coding drill, a quiz with a scenario question, and an optional exam and interview note.
 
 ---
 

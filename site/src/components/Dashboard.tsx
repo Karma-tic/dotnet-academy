@@ -1,3 +1,4 @@
+import { interviewQuestions } from '../content/career/interviewQuestions';
 import React, { useState } from 'react';
 import {
   Sparkles,
@@ -54,8 +55,13 @@ export const Dashboard: React.FC<DashboardProps> = ({
   const [showResetConfirmModal, setShowResetConfirmModal] = useState(false);
   const [importError, setImportError] = useState<string | null>(null);
 
-  const totalLessons = modules.reduce((acc, m) => acc + m.lessons.length, 0);
-  const completedCount = completedLessons.length;
+  // Progress counts the main platform course only; the exam and interview track is optional.
+  const coreModules = modules.filter((m) => m.track !== 'exam');
+  const totalLessons = coreModules.reduce((acc, m) => acc + m.lessons.length, 0);
+  const completedCount = coreModules.reduce(
+    (acc, m) => acc + m.lessons.filter((l) => completedLessons.includes(l.slug)).length,
+    0
+  );
   const progressPercent = totalLessons > 0 ? Math.round((completedCount / totalLessons) * 100) : 0;
 
   // Exam readiness calculation: derived from lesson progress & streak
@@ -213,8 +219,8 @@ export const Dashboard: React.FC<DashboardProps> = ({
                 <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-violet-50 text-violet-600 dark:bg-violet-950/60 dark:text-violet-400 mb-2 mx-auto sm:mx-0">
                   <Layers className="h-5 w-5" />
                 </div>
-                <div className="text-xl font-bold text-slate-900 dark:text-white">12</div>
-                <div className="text-xs text-slate-500 dark:text-slate-400">Core Modules</div>
+                <div className="text-xl font-bold text-slate-900 dark:text-white">{coreModules.length}</div>
+                <div className="text-xs text-slate-500 dark:text-slate-400">Course Parts</div>
               </div>
 
               <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs dark:border-slate-800 dark:bg-slate-900 text-center sm:text-left">
@@ -222,14 +228,14 @@ export const Dashboard: React.FC<DashboardProps> = ({
                   <Code2 className="h-5 w-5" />
                 </div>
                 <div className="text-xl font-bold text-slate-900 dark:text-white">16</div>
-                <div className="text-xs text-slate-500 dark:text-slate-400">Tested Capstones</div>
+                <div className="text-xs text-slate-500 dark:text-slate-400">Tested Sample Projects</div>
               </div>
 
               <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs dark:border-slate-800 dark:bg-slate-900 text-center sm:text-left">
                 <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-violet-50 text-violet-600 dark:bg-violet-950/60 dark:text-violet-400 mb-2 mx-auto sm:mx-0">
                   <Award className="h-5 w-5" />
                 </div>
-                <div className="text-xl font-bold text-slate-900 dark:text-white">200+</div>
+                <div className="text-xl font-bold text-slate-900 dark:text-white">{interviewQuestions.length}</div>
                 <div className="text-xs text-slate-500 dark:text-slate-400">Interview Q&amp;As</div>
               </div>
             </div>
@@ -255,7 +261,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
                   <span>{continueLesson.duration} mins</span>
                 </span>
                 <span>&bull;</span>
-                <span>Module {continueLesson.module}: {modules.find((m) => m.id === continueLesson.module)?.title || 'Curriculum'}</span>
+                <span>{modules.find((m) => m.id === continueLesson.module)?.shortLabel || `Module ${continueLesson.module}`}: {modules.find((m) => m.id === continueLesson.module)?.title || 'Curriculum'}</span>
               </div>
             </div>
 
@@ -305,7 +311,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
                     {/* Module Header */}
                     <div className="flex items-start justify-between gap-2">
                       <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-violet-50 text-violet-600 font-bold text-sm dark:bg-violet-950/60 dark:text-violet-400">
-                        M{module.id}
+                        {module.shortLabel === 'Optional' ? 'OPT' : `P${module.id}`}
                       </div>
 
                       {modPercent === 100 ? (
@@ -393,7 +399,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
                 >
                   <div className="flex items-center gap-2.5 truncate">
                     <span className="shrink-0 rounded-md border border-violet-200/80 bg-violet-50 px-2 py-0.5 text-[10px] font-bold uppercase text-violet-700 dark:border-violet-800/80 dark:bg-violet-950/80 dark:text-violet-300">
-                      M{lesson.module}
+                      {lesson.module === 11 ? 'OPT' : `P${lesson.module}`}
                     </span>
                     <span className="truncate font-medium text-slate-800 dark:text-slate-200">
                       {lesson.title}
