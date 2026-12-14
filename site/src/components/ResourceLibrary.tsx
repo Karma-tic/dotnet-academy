@@ -6,7 +6,7 @@ import { resourcesData } from '../content/resources/resourcesData';
 
 export const ResourceLibrary: React.FC = () => {
   const [search, setSearch] = useState('');
-  const [category, setCategory] = useState<string>('All');
+  const [category, setCategory] = useState<string>('');
   const [cost, setCost] = useState<string>('All');
   const [level, setLevel] = useState<string>('All');
 
@@ -18,11 +18,14 @@ export const ResourceLibrary: React.FC = () => {
     const matchesSearch =
       r.name.toLowerCase().includes(search.toLowerCase()) ||
       r.whyItsGood.toLowerCase().includes(search.toLowerCase());
-    const matchesCat = category === 'All' || r.category === category;
+    const matchesCat = category === 'All' || category === '' || r.category === category;
     const matchesCost = cost === 'All' || r.cost === cost;
     const matchesLevel = level === 'All' || r.level === level;
     return matchesSearch && matchesCat && matchesCost && matchesLevel;
   });
+
+  // Nothing is listed until the learner picks a kind or searches.
+  const choosing = category === '' && !search.trim() && cost === 'All' && level === 'All';
 
   return (
     <div className="max-w-6xl mx-auto py-8 px-4 sm:px-6 lg:px-8 space-y-8">
@@ -94,6 +97,31 @@ export const ResourceLibrary: React.FC = () => {
         </div>
       </div>
 
+      {choosing && (
+        <section aria-labelledby="pick-res-h">
+          <h2 id="pick-res-h" className="text-xl font-semibold tracking-tight text-slate-100">What are you looking for?</h2>
+          <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {categories.filter((c) => c !== 'All').map((c) => (
+              <li key={c}>
+                <button
+                  type="button"
+                  onClick={() => setCategory(c)}
+                  className="flex h-full w-full flex-col items-start rounded-2xl border border-slate-800 bg-slate-900/50 p-5 text-left transition hover:-translate-y-0.5 hover:border-[var(--brand-accent)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--brand-accent)]"
+                >
+                  <span className="text-xs text-slate-500">{resourcesData.filter((r) => r.category === c).length} picks</span>
+                  <span className="mt-2 font-semibold text-slate-100">{c}</span>
+                  <span className="mt-1 text-sm text-slate-400">{resourcesData.filter((r) => r.category === c).slice(0, 2).map((r) => r.name).join(', ')}</span>
+                </button>
+              </li>
+            ))}
+          </ul>
+          <button type="button" onClick={() => setCategory('All')} className="mt-4 inline-flex min-h-11 items-center rounded-full border border-slate-700 px-4 text-sm text-slate-200 hover:border-slate-500">
+            See all {resourcesData.length} at once
+          </button>
+        </section>
+      )}
+
+      {!choosing && (<>
       {/* Results Count */}
       <div className="flex items-center justify-between text-xs text-slate-500 px-1">
         <span>Showing {filtered.length} of {resourcesData.length} resources</span>
@@ -158,6 +186,7 @@ export const ResourceLibrary: React.FC = () => {
           </Card>
         ))}
       </div>
+      </>)}
     </div>
   );
 };

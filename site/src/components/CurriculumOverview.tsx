@@ -1,19 +1,18 @@
 import { interviewQuestions } from '../content/career/interviewQuestions';
 import { mockTests } from '../content/career/mockTests';
 import React from 'react';
-import { CheckCircle2, ArrowRight, Award, Sparkles } from 'lucide-react';
-import { Card } from './ui/Card';
+import { ArrowRight, Award, Sparkles } from 'lucide-react';
 import { Button } from './ui/Button';
-import { Badge } from './ui/Badge';
-import { ProgressBar } from './ui/ProgressBar';
 import { ModuleMeta } from './Sidebar';
 import { siteConfig } from '../config/site';
+import { PartPicker } from './PartPicker';
 
 export interface CurriculumOverviewProps {
   modules: ModuleMeta[];
   completedLessons: string[];
   onSelectLesson: (slug: string) => void;
   onNavigate: (view: string) => void;
+  lastVisited?: string | null;
 }
 
 export const CurriculumOverview: React.FC<CurriculumOverviewProps> = ({
@@ -21,7 +20,11 @@ export const CurriculumOverview: React.FC<CurriculumOverviewProps> = ({
   completedLessons,
   onSelectLesson,
   onNavigate: _onNavigate,
+  lastVisited,
 }) => {
+  const resumePart = completedLessons.length || lastVisited
+    ? modules.find((m) => m.lessons.some((l) => l.slug === lastVisited))?.id
+    : undefined;
   const coreModules = modules.filter((m) => m.track !== 'exam');
   const totalLessons = coreModules.reduce((acc, m) => acc + m.lessons.length, 0);
   const completedCount = coreModules.reduce(
@@ -94,7 +97,7 @@ export const CurriculumOverview: React.FC<CurriculumOverviewProps> = ({
               Course Parts
             </h2>
             <p className="text-xs text-slate-500">
-              Organised around the platform: from what .NET is and how it runs, to shipping and operating services in production. The exam and interview track is optional.
+              {modules.length} parts, in order. Pick one to see its lessons. The last one, exams and interviews, is optional.
             </p>
           </div>
           <span className="text-xs font-semibold px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
@@ -102,79 +105,12 @@ export const CurriculumOverview: React.FC<CurriculumOverviewProps> = ({
           </span>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {modules.map((mod) => {
-            const modDone = mod.lessons.filter((l) => completedLessons.includes(l.slug)).length;
-            const isCompleted = modDone === mod.lessons.length && mod.lessons.length > 0;
-            const pct = mod.lessons.length > 0 ? Math.round((modDone / mod.lessons.length) * 100) : 0;
-
-            return (
-              <Card key={mod.id} hover className="flex flex-col justify-between space-y-4 p-5">
-                <div className="space-y-3">
-                  <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold text-violet-600 dark:text-violet-400">
-                      {mod.shortLabel || `Module ${mod.id}`}
-                    </span>
-                    {isCompleted ? (
-                      <Badge variant="success">Completed ✓</Badge>
-                    ) : (
-                      <span className="text-xs text-slate-400 font-medium">
-                        {mod.lessons.length} Lessons
-                      </span>
-                    )}
-                  </div>
-
-                  <div>
-                    <h3 className="font-bold text-base text-slate-900 dark:text-white leading-snug">
-                      {mod.title}
-                    </h3>
-                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
-                      {mod.description}
-                    </p>
-                  </div>
-
-                  {/* Lessons pill list */}
-                  <div className="space-y-1.5 pt-1">
-                    {mod.lessons.slice(0, 3).map((l) => (
-                      <button
-                        key={l.slug}
-                        onClick={() => onSelectLesson(l.slug)}
-                        className="w-full text-left p-1.5 rounded hover:bg-slate-100 dark:hover:bg-slate-800/60 text-xs text-slate-600 dark:text-slate-300 flex items-center justify-between transition-colors"
-                      >
-                        <span className="truncate pr-2">{l.title}</span>
-                        {completedLessons.includes(l.slug) && (
-                          <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
-                        )}
-                      </button>
-                    ))}
-                    {mod.lessons.length > 3 && (
-                      <p className="text-[10px] text-slate-400 pl-1.5">
-                        +{mod.lessons.length - 3} more lessons...
-                      </p>
-                    )}
-                  </div>
-                </div>
-
-                <div className="pt-3 border-t border-slate-100 dark:border-slate-800 space-y-2">
-                  <ProgressBar value={pct} showPercent={false} size="sm" />
-                  <div className="flex items-center justify-between text-xs">
-                    <span className="text-slate-400">{pct}% complete</span>
-                    {mod.lessons[0] && (
-                      <Button
-                        variant="ghost"
-                        size="sm"
-                        onClick={() => onSelectLesson(mod.lessons[0].slug)}
-                        className="text-violet-600 dark:text-violet-400 p-0 hover:bg-transparent"
-                      >
-                        Open Part &rarr;
-                      </Button>
-                    )}
-                  </div>
-                </div>
-              </Card>
-            );
-          })}
-        </div>
+        <PartPicker
+          parts={modules}
+          done={(slug) => completedLessons.includes(slug)}
+          onSelectLesson={onSelectLesson}
+          resumePartId={resumePart}
+        />
       </section>
 
       {/* Ko-fi Chai Support Callout */}
