@@ -1,4 +1,4 @@
-import React, { useState, useEffect, lazy, Suspense } from 'react';
+import { useState, useEffect, lazy, Suspense } from 'react';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
 import { Sidebar } from './components/Sidebar';
@@ -7,38 +7,12 @@ import { CurriculumOverview } from './components/CurriculumOverview';
 import { useProgress } from './hooks/useProgress';
 import { allLessons, coreLessons, modulesData, searchIndex } from './content/lessons/allLessons';
 import confetti from 'canvas-confetti';
-import { RoadmapView, type RoadmapData } from './components/RoadmapView';
-import { roadmap } from './content/roadmap.generated';
-import { stageExtras } from './content/roadmapExtras';
 import { ProjectsView } from './components/ProjectsView';
-import { DotnetTerminal } from './components/DotnetTerminal';
-import { BrandIcon } from './components/BrandIcon';
-import { siDotnet, siNuget, siDocker, siPostgresql, siGithubactions } from 'simple-icons';
 
-const STACK = [
-  { icon: siDotnet, label: '.NET', color: '#b39dfc' },
-  { icon: null, label: 'C#', color: '' },
-  { icon: siNuget, label: 'NuGet', color: '#5aa9e6' },
-  { icon: siPostgresql, label: 'PostgreSQL', color: '#6f8fef' },
-  { icon: siDocker, label: 'Docker', color: undefined },
-  { icon: siGithubactions, label: 'GitHub Actions', color: undefined },
-];
-const Stack = () => (
-  <ul className="flex flex-wrap gap-2" aria-label="What you will use">
-    {STACK.map((t) => (
-      <li key={t.label} className="inline-flex h-9 items-center gap-2 rounded-full border border-slate-800 bg-slate-900/70 pl-2.5 pr-3.5 text-sm text-slate-300">
-        {t.icon ? <BrandIcon icon={t.icon} className="h-4 w-4" color={t.color} /> : <span className="inline-flex h-4 w-4 items-center justify-center rounded-[4px] bg-[#512bd4] text-[9px] font-bold text-white" aria-hidden="true">C#</span>}
-        {t.label}
-      </li>
-    ))}
-  </ul>
-);
-
-const RoadmapLink = ({ to, className, children }: { to: string; className?: string; children: React.ReactNode }) => (
-  <a href={`#/${to}`} className={className}>{children}</a>
-);
-// Old course entry points now open the roadmap
-const ROADMAP_ALIASES = ['', 'home', 'dashboard', 'roadmap', 'learning-paths'];
+// The course (lesson list) is the home page. The roadmap lives only on Karmatix Learn.
+const HOME_ALIASES = ['', 'home', 'dashboard', 'course', 'curriculum'];
+const ROADMAP_URL = 'https://learn.karmatix.in/roadmaps/dotnet/';
+const ROADMAP_ALIASES = ['roadmap', 'learning-paths'];
 
 // Lazy loaded views for instant initial paint & top Lighthouse scores
 const StudyPlanner = lazy(() => import('./components/StudyPlanner').then(m => ({ default: m.StudyPlanner })));
@@ -80,9 +54,7 @@ export function App() {
     if (typeof window === 'undefined') return 'home';
     const hash = window.location.hash.replace(/^#\/?/, '').split('#')[0];
     if (hash.startsWith('lesson/')) return 'lesson';
-    if (ROADMAP_ALIASES.includes(hash)) return 'home';
-    if (hash === 'course' || hash === 'curriculum') return 'course';
-    if (hash === 'roadmap' || hash === 'learning-paths') return 'roadmap';
+    if (HOME_ALIASES.includes(hash)) return 'home';
     if (hash === 'practice' || hash === 'daily-practice') return 'practice';
     if (hash === 'exam-prep' || hash === 'career') return 'exam-prep';
     if (hash === 'cheat-sheets' || hash === 'cheatsheets') return 'cheatsheets';
@@ -111,9 +83,10 @@ export function App() {
           setLastVisited(slug);
         }
       } else if (ROADMAP_ALIASES.includes(hash)) {
+        // Old roadmap links: the roadmap now lives only on Karmatix Learn
+        window.location.replace(ROADMAP_URL);
+      } else if (HOME_ALIASES.includes(hash)) {
         setActiveView('home');
-      } else if (hash === 'course' || hash === 'curriculum') {
-        setActiveView('course');
       } else if (hash === 'practice' || hash === 'daily-practice') {
         setActiveView('practice');
       } else if (hash === 'exam-prep' || hash === 'career') {
@@ -250,25 +223,14 @@ export function App() {
           <main className="flex-1 min-w-0">
             <Suspense fallback={<div className="p-16 text-center text-sm text-slate-400">Loading learning module...</div>}>
               {/* PAGE 1: / or /home or /dashboard (Home / Dashboard) */}
-              {activeView === 'home' ? (
-                <RoadmapView
-                  roadmap={roadmap as unknown as RoadmapData}
-                  extras={stageExtras}
-                  storageKey="karmatix-dotnet:v1:roadmap"
-                  heroCta={{ to: 'projects', label: 'See the tested projects' }}
-                  InternalLink={RoadmapLink}
-                  heroVisual={<DotnetTerminal />}
-                  stack={<Stack />}
-                />
-              ) : /* PAGE 2: /course or /curriculum (Curriculum Hub) */
-              activeView === 'course' || activeView === 'curriculum' ? (
+              {activeView === 'home' || activeView === 'course' || activeView === 'curriculum' ? (
                 <CurriculumOverview
                   modules={modulesData}
                   completedLessons={state.completedLessons}
                   onSelectLesson={handleSelectLesson}
                   onNavigate={navigateTo}
                 />
-              ) : /* PAGE 3: /roadmap or /learning-paths (Visual Career Roadmap) */
+              ) : /* Tested sample projects */
               activeView === 'projects' ? (
                 <ProjectsView />
               ) : /* PAGE 4: /lesson/:lessonId (The Core 8-Part Lesson View) */
@@ -346,14 +308,14 @@ export function App() {
                       onClick={() => navigateTo('home')}
                       className="px-4 py-2 bg-violet-600 text-white rounded-lg text-sm font-semibold hover:bg-violet-700 transition-colors shadow-sm"
                     >
-                      Open the roadmap
+                      Open the course
                     </button>
-                    <button
-                      onClick={() => navigateTo('course')}
+                    <a
+                      href={ROADMAP_URL}
                       className="px-4 py-2 bg-slate-200 dark:bg-slate-800 text-slate-800 dark:text-slate-200 rounded-lg text-sm font-semibold hover:bg-slate-300 dark:hover:bg-slate-700 transition-colors"
                     >
-                      Browse notes
-                    </button>
+                      See the .NET roadmap
+                    </a>
                   </div>
                 </div>
               )}
