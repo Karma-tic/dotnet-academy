@@ -229,6 +229,7 @@ export function App() {
                   completedLessons={state.completedLessons}
                   onSelectLesson={handleSelectLesson}
                   onNavigate={navigateTo}
+                  lastVisited={state.lastVisitedLesson}
                 />
               ) : /* Tested sample projects */
               activeView === 'projects' ? (

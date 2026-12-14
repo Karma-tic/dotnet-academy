@@ -19,7 +19,12 @@ import {
   Coffee,
   AlertTriangle,
   Lock,
+  Cpu,
+  CodeXml,
+  Hammer,
+  ClipboardCheck,
 } from 'lucide-react';
+import { StepProvider, StepBar, Step, StepNav, LessonStep } from './LessonSteps';
 import { Badge } from './ui/Badge';
 import { Button } from './ui/Button';
 import { CodeBlock } from './ui/CodeBlock';
@@ -113,6 +118,11 @@ export const LessonView: React.FC<LessonViewProps> = ({
   const [saveSuccess, setSaveSuccess] = useState(false);
   const [showSolution, setShowSolution] = useState(false);
   const [isEli5Mode, setIsEli5Mode] = useState(false);
+  const [step, setStep] = useState(0);
+  const [showAll, setShowAll] = useState<boolean>(() => {
+    try { return localStorage.getItem('dn-lesson-layout') === 'all'; } catch { return false; }
+  });
+  const stepTop = React.useRef<HTMLDivElement>(null);
 
   const hasQuiz = Boolean(lesson.quiz && lesson.quiz.length > 0);
   // Notes are optional reference material now, so nothing is locked.
@@ -125,6 +135,7 @@ export const LessonView: React.FC<LessonViewProps> = ({
     setIsEli5Mode(false);
     setSaveSuccess(false);
   }, [lesson.slug, savedNote]);
+  useEffect(() => { setStep(0); }, [lesson.slug]);
 
   // Retrieve curated trivia, exam alerts, and ELI5 narrative
   const enhancement = getLessonEnhancement(lesson.slug, lesson.summary, lesson.title);
@@ -174,6 +185,42 @@ export const LessonView: React.FC<LessonViewProps> = ({
     { id: 'concept-quiz', label: 'Check Your Understanding' },
     ...(examAlertText ? [{ id: 'exam-alert', label: 'Exam & Interview Angle (Optional)' }] : []),
   ].map((item, i) => ({ ...item, label: `${i + 1}. ${item.label}` }));
+
+  const hasTraps = Boolean(lesson.commonMistakes?.length);
+  const steps: LessonStep[] = [
+    { id: 'idea', label: 'The idea', icon: Lightbulb },
+    ...(lens ? [{ id: 'how', label: 'How it works', icon: Cpu }] : []),
+    { id: 'code', label: 'In code', icon: CodeXml },
+    ...(hasTraps ? [{ id: 'traps', label: 'Traps', icon: AlertTriangle }] : []),
+    ...(lens || lesson.practiceTask ? [{ id: 'try', label: 'Try it', icon: Hammer }] : []),
+    { id: 'check', label: 'Check yourself', icon: ClipboardCheck },
+  ];
+  const sectionStep: Record<string, string> = {
+    goal: 'idea', explanation: 'idea', analogy: 'idea',
+    'under-the-hood': 'how', 'at-work': 'how', 'trade-offs': 'how',
+    'code-example': 'code', 'common-mistakes': 'traps',
+    'platform-task': 'try', 'practice-task': 'try', 'concept-quiz': 'check', 'exam-alert': 'check',
+  };
+  const goStep = (i: number) => {
+    setStep(i);
+    const top = stepTop.current;
+    if (top && top.getBoundingClientRect().top < 64) top.scrollIntoView({ block: 'start', behavior: 'smooth' });
+  };
+  const toggleAll = () => {
+    const next = !showAll;
+    setShowAll(next);
+    try { localStorage.setItem('dn-lesson-layout', next ? 'all' : 'steps'); } catch {}
+  };
+  // Hash routing owns the URL, so section links scroll instead of changing the hash.
+  const jumpTo = (sectionId: string) => (e: React.MouseEvent) => {
+    e.preventDefault();
+    if (!showAll) {
+      const i = steps.findIndex((st) => st.id === sectionStep[sectionId]);
+      if (i >= 0) setStep(i);
+    }
+    setTimeout(() => document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
+  };
+  const isLastStep = showAll || step === steps.length - 1;
 
   return (
     <div className="flex w-full min-h-[calc(100vh-4rem)]">
@@ -341,7 +388,12 @@ export const LessonView: React.FC<LessonViewProps> = ({
 
           {/* TAB 1: LESSON CONTENT */}
           {activeTab === 'lesson' ? (
+            <StepProvider steps={steps} current={Math.min(step, steps.length - 1)} showAll={showAll} go={goStep}>
+            <div ref={stepTop} className="mb-8 scroll-mt-20">
+              <StepBar onToggleAll={toggleAll} />
+            </div>
             <div className="space-y-10 text-slate-800 dark:text-slate-200">
+              <Step id="idea">
               {/* ELI5 Mode Notification Banner when active */}
               {isEli5Mode && (
                 <section className="rounded-2xl border-2 border-amber-400 bg-amber-50/90 p-5 shadow-xs dark:border-amber-700 dark:bg-amber-950/30 space-y-3 animate-fade-in">
@@ -422,8 +474,14 @@ export const LessonView: React.FC<LessonViewProps> = ({
                 </div>
               </section>
 
+              </Step>
+
               {/* Platform lens: how it works and where it fits */}
+              <Step id="how">
               {lens && <PlatformInsightSections lens={lens} />}
+              </Step>
+
+              <Step id="code">
 
               {/* Code, shown as an illustration of the concept */}
               <section id="code-example" className="space-y-3">
@@ -484,6 +542,9 @@ export const LessonView: React.FC<LessonViewProps> = ({
                 </section>
               )}
 
+              </Step>
+
+              <Step id="traps">
               {/* 6. ⚠️ Common Traps & Exact Fixes */}
               {lesson.commonMistakes && lesson.commonMistakes.length > 0 && (
                 <section id="common-mistakes" className="space-y-4">
@@ -514,6 +575,9 @@ export const LessonView: React.FC<LessonViewProps> = ({
                 </section>
               )}
 
+              </Step>
+
+              <Step id="try">
               {/* Hands-on task on the real platform */}
               {lens && <PlatformTaskSection lens={lens} />}
 
@@ -573,6 +637,9 @@ export const LessonView: React.FC<LessonViewProps> = ({
                 </details>
               )}
 
+              </Step>
+
+              <Step id="check">
               {/* Concept Quiz */}
               <section id="concept-quiz">
                 <Quiz
@@ -599,8 +666,12 @@ export const LessonView: React.FC<LessonViewProps> = ({
               )}
 
 
+              </Step>
+
+              <StepNav />
+
               {/* Ko-fi Chai Support Callout */}
-              <div className="flex flex-col sm:flex-row items-center justify-between gap-3 p-4 rounded-xl border border-amber-500/20 bg-amber-500/5 dark:bg-amber-950/20 text-xs">
+              {isLastStep && <div className="flex flex-col sm:flex-row items-center justify-between gap-3 p-4 rounded-xl border border-amber-500/20 bg-amber-500/5 dark:bg-amber-950/20 text-xs">
                 <div className="flex items-center gap-2.5 text-slate-700 dark:text-slate-300">
                   <Coffee className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0" />
                   <span>Enjoyed this lesson? Help keep Karmatix free for developers worldwide.</span>
@@ -614,7 +685,7 @@ export const LessonView: React.FC<LessonViewProps> = ({
                 >
                   <span>Enjoyed this course? Buy me a chai ☕</span>
                 </a>
-              </div>
+              </div>}
 
               {/* Bottom Navigation (Prev / Next) */}
               <nav className="flex items-center justify-between gap-4 pt-6 border-t border-slate-200 dark:border-slate-800">
@@ -684,6 +755,7 @@ export const LessonView: React.FC<LessonViewProps> = ({
                 )}
               </nav>
             </div>
+            </StepProvider>
           ) : (
             /* TAB 2: PERSONAL NOTES */
             <div className="space-y-4 pt-2">
@@ -731,6 +803,7 @@ export const LessonView: React.FC<LessonViewProps> = ({
             <a
               key={item.id}
               href={`#${item.id}`}
+              onClick={jumpTo(item.id)}
               className="block rounded-md px-2 py-1 text-slate-600 transition hover:bg-slate-100 hover:text-violet-600 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-violet-400"
             >
               {item.label}
