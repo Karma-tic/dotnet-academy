@@ -68,7 +68,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
       {/* Mobile backdrop */}
       {isOpen && (
         <div
-          className="fixed inset-0 z-40 bg-slate-950/60 backdrop-blur-sm lg:hidden"
+          className="fixed inset-0 z-40 bg-slate-950/60 backdrop-blur-xs lg:hidden"
           onClick={onClose}
         />
       )}
@@ -221,7 +221,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                           </div>
                           <div className="flex items-center gap-1.5 shrink-0">
                             {lesson.reviewStatus === 'reviewed' && (
-                              <span className="text-[9px] px-1 bg-emerald-50 text-emerald-600 dark:bg-emerald-950/40 dark:text-emerald-400 rounded">
+                              <span className="text-[9px] px-1 bg-emerald-50 text-emerald-600 dark:bg-emerald-950/40 dark:text-emerald-400 rounded-sm">
                                 Rev
                               </span>
                             )}

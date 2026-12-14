@@ -97,7 +97,7 @@ export const GlossaryView: React.FC = () => {
                 placeholder="Search terms or definitions..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                className="w-full pl-9 pr-3 py-2 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-violet-500"
+                className="w-full pl-9 pr-3 py-2 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 focus:outline-hidden focus:ring-2 focus:ring-violet-500"
               />
             </div>
 
@@ -151,7 +151,7 @@ export const GlossaryView: React.FC = () => {
 
           <div
             onClick={() => setIsFlipped(!isFlipped)}
-            className="cursor-pointer min-h-[260px] p-8 rounded-3xl border-2 border-violet-200 dark:border-violet-900/60 bg-gradient-to-br from-white via-violet-50/20 to-slate-50 dark:from-slate-900 dark:via-violet-950/20 dark:to-slate-950 flex flex-col justify-between items-center text-center shadow-lg transition-all hover:scale-[1.01]"
+            className="cursor-pointer min-h-[260px] p-8 rounded-3xl border-2 border-violet-200 dark:border-violet-900/60 bg-linear-to-br from-white via-violet-50/20 to-slate-50 dark:from-slate-900 dark:via-violet-950/20 dark:to-slate-950 flex flex-col justify-between items-center text-center shadow-lg transition-all hover:scale-[1.01]"
           >
             <div className="w-full flex justify-between items-center text-xs text-slate-400">
               <Badge variant="purple">{currentCard.category}</Badge>

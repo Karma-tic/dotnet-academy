@@ -130,7 +130,7 @@ export const PartPicker: React.FC<Props> = ({ parts, resumePartId, done, onSelec
                       )}
                       <span className="min-w-0 flex-1">{l.title}</span>
                       <span className="flex shrink-0 items-center gap-1 text-xs text-neutral-500"><Clock className="h-3 w-3" />{l.duration}m</span>
-                      <ArrowRight className="h-4 w-4 shrink-0 text-neutral-600 transition-transform group-hover:translate-x-0.5 group-hover:text-[var(--brand-accent)]" />
+                      <ArrowRight className="h-4 w-4 shrink-0 text-neutral-600 transition-transform group-hover:translate-x-0.5 group-hover:text-(--brand-accent)" />
                     </button>
                   </motion.li>
                 ))}
@@ -149,7 +149,7 @@ export const PartPicker: React.FC<Props> = ({ parts, resumePartId, done, onSelec
               <button
                 type="button"
                 onClick={() => choose(first.id)}
-                className="mt-7 inline-flex min-h-12 items-center gap-2 rounded-full bg-[var(--brand-accent)] px-5 text-sm font-semibold text-neutral-950 transition-opacity hover:opacity-90"
+                className="mt-7 inline-flex min-h-12 items-center gap-2 rounded-full bg-(--brand-accent) px-5 text-sm font-semibold text-neutral-950 transition-opacity hover:opacity-90"
               >
                 Open part 1 <ArrowRight className="h-4 w-4" />
               </button>

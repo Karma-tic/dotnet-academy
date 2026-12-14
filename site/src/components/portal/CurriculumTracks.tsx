@@ -193,7 +193,7 @@ export const CurriculumTracks: React.FC<CurriculumTracksProps> = ({
                 onClick={() => setActiveTrackId(t.id)}
                 className={`px-4 py-2.5 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition-colors min-h-[44px] flex items-center gap-2 ${
                   isActive
-                    ? 'bg-[#9b7ff7] text-black font-semibold shadow-sm'
+                    ? 'bg-[#9b7ff7] text-black font-semibold shadow-xs'
                     : 'bg-[#171614] border border-[#2b2926] text-[#b9b2a8] hover:text-[#f4f1ec] hover:border-[#3a3733]'
                 }`}
               >
@@ -216,7 +216,7 @@ export const CurriculumTracks: React.FC<CurriculumTracksProps> = ({
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#2b2926] pb-6">
             <div className="space-y-2 min-w-0">
               <div className="flex flex-wrap items-center gap-2 sm:gap-2.5">
-                <h3 className="text-xl sm:text-2xl font-bold text-[#f4f1ec] break-words">
+                <h3 className="text-xl sm:text-2xl font-bold text-[#f4f1ec] wrap-break-word">
                   {activeTrack.name}
                 </h3>
                 <span className="px-2.5 py-0.5 rounded-full text-xs font-mono font-medium bg-[#22c55e]/15 border border-[#22c55e]/30 text-[#22c55e] shrink-0">
@@ -274,7 +274,7 @@ export const CurriculumTracks: React.FC<CurriculumTracksProps> = ({
                 {activeTrack.isFlagship ? (
                   <button
                     onClick={onEnterDotNetCourse}
-                    className="px-6 py-3 bg-[#9b7ff7] hover:bg-[#b39dfc] text-black font-semibold text-sm rounded-full transition-transform active:scale-95 shadow-sm min-h-[44px] flex items-center justify-center gap-2"
+                    className="px-6 py-3 bg-[#9b7ff7] hover:bg-[#b39dfc] text-black font-semibold text-sm rounded-full transition-transform active:scale-95 shadow-xs min-h-[44px] flex items-center justify-center gap-2"
                   >
                     <Sparkles className="w-4 h-4" />
                     <span>Enter .NET Academy (12 Modules)</span>
@@ -285,7 +285,7 @@ export const CurriculumTracks: React.FC<CurriculumTracksProps> = ({
                     href="https://wa.me/919999999999?text=Hi%20Karmatix%2C%20I%20am%20interested%20in%20enrolling%20in%20the%20track."
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="px-6 py-3 bg-[#9b7ff7] hover:bg-[#b39dfc] text-black font-semibold text-sm rounded-full transition-transform active:scale-95 shadow-sm min-h-[44px] flex items-center justify-center gap-2"
+                    className="px-6 py-3 bg-[#9b7ff7] hover:bg-[#b39dfc] text-black font-semibold text-sm rounded-full transition-transform active:scale-95 shadow-xs min-h-[44px] flex items-center justify-center gap-2"
                   >
                     <MessageSquare className="w-4 h-4 text-black" />
                     <span>Enroll via WhatsApp (+91)</span>

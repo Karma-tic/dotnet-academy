@@ -36,7 +36,7 @@ function renderInlineContent(text: string, _onJargonClick?: (term: string) => vo
       tokens.push(
         <code
           key={`code-${match.index}`}
-          className="font-mono text-xs bg-slate-100 dark:bg-slate-800 text-violet-600 dark:text-violet-400 px-1.5 py-0.5 rounded border border-slate-200 dark:border-slate-700/60 font-semibold"
+          className="font-mono text-xs bg-slate-100 dark:bg-slate-800 text-violet-600 dark:text-violet-400 px-1.5 py-0.5 rounded-sm border border-slate-200 dark:border-slate-700/60 font-semibold"
         >
           {code}
         </code>

@@ -193,7 +193,7 @@ export const CareerHub: React.FC<CareerHubProps> = ({
                 placeholder="Search questions or keywords..."
                 value={qaSearch}
                 onChange={(e) => setQaSearch(e.target.value)}
-                className="w-full pl-9 pr-3 py-2 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-violet-500"
+                className="w-full pl-9 pr-3 py-2 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 focus:outline-hidden focus:ring-2 focus:ring-violet-500"
               />
             </div>
 
@@ -361,7 +361,7 @@ export const CareerHub: React.FC<CareerHubProps> = ({
             /* Active Test Runner View */
             <div className="space-y-6">
               {/* Test Header with countdown timer */}
-              <div className="sticky top-16 z-30 p-4 rounded-2xl bg-white/95 dark:bg-slate-900/95 backdrop-blur border border-slate-200 dark:border-slate-800 shadow-md flex items-center justify-between gap-4">
+              <div className="sticky top-16 z-30 p-4 rounded-2xl bg-white/95 dark:bg-slate-900/95 backdrop-blur-sm border border-slate-200 dark:border-slate-800 shadow-md flex items-center justify-between gap-4">
                 <div>
                   <h3 className="font-bold text-sm sm:text-base text-slate-900 dark:text-white">
                     {activeMockTest.title}

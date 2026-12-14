@@ -122,7 +122,7 @@ export const CertificateModal: React.FC<CertificateModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm overflow-y-auto">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-xs overflow-y-auto">
       <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-4xl w-full p-6 sm:p-8 shadow-2xl relative my-8">
         <button
           onClick={onClose}
@@ -158,14 +158,14 @@ export const CertificateModal: React.FC<CertificateModalProps> = ({
               if (onSaveName) onSaveName(e.target.value);
             }}
             placeholder="Enter your full name"
-            className="flex-1 px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-violet-500"
+            className="flex-1 px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm text-slate-900 dark:text-slate-100 focus:outline-hidden focus:ring-2 focus:ring-violet-500"
           />
         </div>
 
         {/* Certificate Preview Card */}
         <div
           ref={certRef}
-          className="print-page border-4 border-violet-600 dark:border-violet-500 p-8 sm:p-12 rounded-2xl bg-gradient-to-br from-white via-violet-50/20 to-slate-50 dark:from-slate-900 dark:via-violet-950/20 dark:to-slate-950 text-center relative shadow-inner overflow-hidden"
+          className="print-page border-4 border-violet-600 dark:border-violet-500 p-8 sm:p-12 rounded-2xl bg-linear-to-br from-white via-violet-50/20 to-slate-50 dark:from-slate-900 dark:via-violet-950/20 dark:to-slate-950 text-center relative shadow-inner overflow-hidden"
         >
           {/* Subtle watermark seal */}
           <div className="absolute right-6 bottom-6 opacity-10 pointer-events-none">

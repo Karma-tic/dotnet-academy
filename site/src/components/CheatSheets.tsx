@@ -52,7 +52,7 @@ export const CheatSheets: React.FC = () => {
       </div>
 
       {/* Main Cheat Sheet Content (Printable) */}
-      <div className="print-page bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-10 shadow-sm space-y-8">
+      <div className="print-page bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-10 shadow-xs space-y-8">
         <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-4">
           <div>
             <div className="flex items-center gap-2 mb-1">
@@ -97,7 +97,7 @@ export const CheatSheets: React.FC = () => {
 
                       <button
                         onClick={() => handleCopy(item.syntax)}
-                        className="self-end sm:self-center text-slate-400 hover:text-violet-600 transition-colors p-1 rounded no-print"
+                        className="self-end sm:self-center text-slate-400 hover:text-violet-600 transition-colors p-1 rounded-sm no-print"
                         title="Copy syntax"
                       >
                         {isCopied ? (

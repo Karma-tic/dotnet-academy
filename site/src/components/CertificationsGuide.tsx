@@ -52,7 +52,7 @@ export const CertificationsGuide: React.FC = () => {
       </div>
 
       {/* Honest Editorial: Does a Certificate Matter? */}
-      <Card className="bg-gradient-to-br from-violet-50/60 to-purple-50/40 dark:from-violet-950/20 dark:to-purple-950/20 border-violet-200 dark:border-violet-900/60 p-6 sm:p-8 space-y-4">
+      <Card className="bg-linear-to-br from-violet-50/60 to-purple-50/40 dark:from-violet-950/20 dark:to-purple-950/20 border-violet-200 dark:border-violet-900/60 p-6 sm:p-8 space-y-4">
         <div className="flex items-center gap-2.5 font-bold text-lg text-slate-900 dark:text-white">
           <HelpCircle className="w-5 h-5 text-violet-600 dark:text-violet-400" />
           <span>The Truth: Does a Certificate Actually Get You Hired?</span>
@@ -126,7 +126,7 @@ export const CertificationsGuide: React.FC = () => {
                     {cert.keyTopics.map((topic, idx) => (
                       <span
                         key={idx}
-                        className="text-[10px] bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 px-2 py-0.5 rounded"
+                        className="text-[10px] bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 px-2 py-0.5 rounded-sm"
                       >
                         {topic}
                       </span>

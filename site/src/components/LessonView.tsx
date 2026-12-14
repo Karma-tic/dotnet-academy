@@ -332,7 +332,7 @@ export const LessonView: React.FC<LessonViewProps> = ({
               </a>
             </div>
 
-            <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-slate-900 dark:text-white break-words">
+            <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-slate-900 dark:text-white wrap-break-word">
               {lesson.title}
             </h1>
 
@@ -460,7 +460,7 @@ export const LessonView: React.FC<LessonViewProps> = ({
               </section>
 
               {/* Mind Blown Fun Fact Card */}
-              <section id="trivia" className="rounded-2xl border border-purple-200/70 bg-gradient-to-r from-purple-50/60 to-violet-50/40 p-4 text-xs dark:border-purple-900/40 dark:from-purple-950/20 dark:to-slate-900 flex items-start gap-3">
+              <section id="trivia" className="rounded-2xl border border-purple-200/70 bg-linear-to-r from-purple-50/60 to-violet-50/40 p-4 text-xs dark:border-purple-900/40 dark:from-purple-950/20 dark:to-slate-900 flex items-start gap-3">
                 <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-violet-600 text-white shadow-xs">
                   <Zap className="h-4 w-4" />
                 </div>

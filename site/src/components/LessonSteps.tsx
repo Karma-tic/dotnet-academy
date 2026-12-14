@@ -110,7 +110,7 @@ export const StepNav: React.FC = () => {
         </button>
       ) : <span />}
       {next && (
-        <button type="button" onClick={() => go(current + 1)} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[var(--brand-accent)] px-5 text-sm font-semibold text-neutral-950 transition-opacity hover:opacity-90">
+        <button type="button" onClick={() => go(current + 1)} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-(--brand-accent) px-5 text-sm font-semibold text-neutral-950 transition-opacity hover:opacity-90">
           Next: {next.label}<ArrowRight className="h-4 w-4" />
         </button>
       )}

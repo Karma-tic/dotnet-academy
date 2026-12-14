@@ -162,7 +162,7 @@ export const HeroSchematic: React.FC<HeroSchematicProps> = ({
             </div>
 
             {/* 2. Headline (Strictly max 2 lines on desktop) */}
-            <h1 className="text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-[#f4f1ec] leading-[1.15] break-words">
+            <h1 className="text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-[#f4f1ec] leading-[1.15] wrap-break-word">
               Engineering education<br className="sm:hidden" /> the clear way.
             </h1>
 
@@ -175,7 +175,7 @@ export const HeroSchematic: React.FC<HeroSchematicProps> = ({
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2">
               <button
                 onClick={onExploreClick}
-                className="w-full sm:w-auto px-6 py-3 bg-[#9b7ff7] hover:bg-[#b39dfc] text-black font-semibold text-sm rounded-full transition-transform active:scale-95 shadow-sm min-h-[44px] flex items-center justify-center gap-2"
+                className="w-full sm:w-auto px-6 py-3 bg-[#9b7ff7] hover:bg-[#b39dfc] text-black font-semibold text-sm rounded-full transition-transform active:scale-95 shadow-xs min-h-[44px] flex items-center justify-center gap-2"
               >
                 <span>Explore Curriculum</span>
                 <ArrowRight className="w-4 h-4" />

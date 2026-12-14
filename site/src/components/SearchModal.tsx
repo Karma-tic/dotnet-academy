@@ -84,7 +84,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-start justify-center pt-16 sm:pt-24 px-4 bg-slate-950/60 backdrop-blur-sm">
+    <div className="fixed inset-0 z-50 flex items-start justify-center pt-16 sm:pt-24 px-4 bg-slate-950/60 backdrop-blur-xs">
       <div
         className="w-full max-w-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-2xl overflow-hidden flex flex-col"
         role="dialog"
@@ -101,11 +101,11 @@ export const SearchModal: React.FC<SearchModalProps> = ({
               setSelectedIndex(0);
             }}
             placeholder="Search lessons, terms, interview questions, or cheat sheets..."
-            className="w-full px-3 py-4 bg-transparent border-none text-slate-900 dark:text-slate-100 placeholder-slate-400 text-sm sm:text-base focus:outline-none"
+            className="w-full px-3 py-4 bg-transparent border-none text-slate-900 dark:text-slate-100 placeholder-slate-400 text-sm sm:text-base focus:outline-hidden"
           />
           <button
             onClick={onClose}
-            className="p-1 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 rounded"
+            className="p-1 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 rounded-sm"
           >
             <X className="w-5 h-5" />
           </button>
@@ -139,7 +139,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({
                       <span className="font-medium text-sm text-slate-900 dark:text-slate-100 truncate">
                         {item.title}
                       </span>
-                      <span className="text-[10px] uppercase font-semibold tracking-wider text-slate-400 bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded">
+                      <span className="text-[10px] uppercase font-semibold tracking-wider text-slate-400 bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded-sm">
                         {item.category}
                       </span>
                     </div>
@@ -155,9 +155,9 @@ export const SearchModal: React.FC<SearchModalProps> = ({
 
         <div className="px-4 py-2 bg-slate-50 dark:bg-slate-950/60 border-t border-slate-200 dark:border-slate-800 text-[11px] text-slate-400 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <span><kbd className="px-1 py-0.5 bg-slate-200 dark:bg-slate-800 rounded">↑</kbd> <kbd className="px-1 py-0.5 bg-slate-200 dark:bg-slate-800 rounded">↓</kbd> navigate</span>
-            <span><kbd className="px-1 py-0.5 bg-slate-200 dark:bg-slate-800 rounded">↵</kbd> select</span>
-            <span><kbd className="px-1 py-0.5 bg-slate-200 dark:bg-slate-800 rounded">esc</kbd> close</span>
+            <span><kbd className="px-1 py-0.5 bg-slate-200 dark:bg-slate-800 rounded-sm">↑</kbd> <kbd className="px-1 py-0.5 bg-slate-200 dark:bg-slate-800 rounded-sm">↓</kbd> navigate</span>
+            <span><kbd className="px-1 py-0.5 bg-slate-200 dark:bg-slate-800 rounded-sm">↵</kbd> select</span>
+            <span><kbd className="px-1 py-0.5 bg-slate-200 dark:bg-slate-800 rounded-sm">esc</kbd> close</span>
           </div>
           <span>Karmatix .NET Academy</span>
         </div>

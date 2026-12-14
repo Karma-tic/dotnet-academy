@@ -15,7 +15,7 @@ export const JargonWord: React.FC<JargonWordProps> = ({ termId, children }) => {
   return (
     <span
       onClick={handleClick}
-      className="inline-flex items-center gap-1 cursor-pointer font-medium text-amber-700 dark:text-amber-400 border-b border-dashed border-amber-400 hover:border-amber-600 hover:bg-amber-500/10 px-1 py-0.5 rounded transition-all"
+      className="inline-flex items-center gap-1 cursor-pointer font-medium text-amber-700 dark:text-amber-400 border-b border-dashed border-amber-400 hover:border-amber-600 hover:bg-amber-500/10 px-1 py-0.5 rounded-sm transition-all"
       title="Click to open Jargon Buster"
       role="button"
       tabIndex={0}
