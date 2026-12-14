@@ -137,7 +137,7 @@ export const TcpSandbox: React.FC = () => {
               </div>
               <button
                 onClick={handleReset}
-                className="p-2 rounded bg-[#1c1b19] border border-[#3a3733] text-[#b9b2a8] hover:text-[#f4f1ec] hover:border-[#9b7ff7] transition-colors min-h-[44px] min-w-[44px] flex items-center justify-center"
+                className="p-2 rounded-sm bg-[#1c1b19] border border-[#3a3733] text-[#b9b2a8] hover:text-[#f4f1ec] hover:border-[#9b7ff7] transition-colors min-h-[44px] min-w-[44px] flex items-center justify-center"
                 title="Reset Simulation"
               >
                 <RefreshCw className="w-4 h-4" />

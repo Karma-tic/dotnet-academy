@@ -49,7 +49,7 @@ export const ResourceLibrary: React.FC = () => {
             placeholder="Search by name or topic..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full pl-9 pr-3 py-2 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-violet-500"
+            className="w-full pl-9 pr-3 py-2 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 focus:outline-hidden focus:ring-2 focus:ring-violet-500"
           />
         </div>
 
@@ -106,7 +106,7 @@ export const ResourceLibrary: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setCategory(c)}
-                  className="flex h-full w-full flex-col items-start rounded-2xl border border-slate-800 bg-slate-900/50 p-5 text-left transition hover:-translate-y-0.5 hover:border-[var(--brand-accent)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--brand-accent)]"
+                  className="flex h-full w-full flex-col items-start rounded-2xl border border-slate-800 bg-slate-900/50 p-5 text-left transition hover:-translate-y-0.5 hover:border-(--brand-accent) focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-(--brand-accent)"
                 >
                   <span className="text-xs text-slate-500">{resourcesData.filter((r) => r.category === c).length} picks</span>
                   <span className="mt-2 font-semibold text-slate-100">{c}</span>
@@ -162,7 +162,7 @@ export const ResourceLibrary: React.FC = () => {
               </p>
 
               {item.licenseNote && (
-                <p className="text-[11px] text-amber-700 dark:text-amber-400 bg-amber-50 dark:bg-amber-950/30 p-2 rounded">
+                <p className="text-[11px] text-amber-700 dark:text-amber-400 bg-amber-50 dark:bg-amber-950/30 p-2 rounded-sm">
                   {item.licenseNote}
                 </p>
               )}

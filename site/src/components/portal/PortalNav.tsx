@@ -24,7 +24,7 @@ export const PortalNav: React.FC<PortalNavProps> = ({
         <div className="flex items-center gap-2 sm:gap-3 shrink-0">
           <button
             onClick={() => handleNavClick('hero')}
-            className="flex items-center gap-1.5 sm:gap-2.5 text-left focus:outline-none focus:ring-2 focus:ring-[#9b7ff7] rounded-lg p-1"
+            className="flex items-center gap-1.5 sm:gap-2.5 text-left focus:outline-hidden focus:ring-2 focus:ring-[#9b7ff7] rounded-lg p-1"
           >
             <span className="font-bold text-base sm:text-xl tracking-tight text-white">
               Karmatix
@@ -89,7 +89,7 @@ export const PortalNav: React.FC<PortalNavProps> = ({
           {/* Primary CTA: Explore Tracks */}
           <button
             onClick={() => handleNavClick('curriculum')}
-            className="px-4 py-2 bg-[#9b7ff7] hover:bg-[#b39dfc] text-black font-medium text-sm rounded-full transition-transform active:scale-95 shadow-sm min-h-[44px] flex items-center gap-1.5"
+            className="px-4 py-2 bg-[#9b7ff7] hover:bg-[#b39dfc] text-black font-medium text-sm rounded-full transition-transform active:scale-95 shadow-xs min-h-[44px] flex items-center gap-1.5"
           >
             <span>Explore Tracks</span>
             <ArrowUpRight className="w-4 h-4" />

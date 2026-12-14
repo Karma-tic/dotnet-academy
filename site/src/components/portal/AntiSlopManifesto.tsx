@@ -103,13 +103,13 @@ export const AntiSlopManifesto: React.FC = () => {
               </div>
 
               {!viewMemoryLayout ? (
-                <div className="font-mono text-xs text-[#b9b2a8] bg-[#171614] p-3 rounded border border-[#2b2926]">
+                <div className="font-mono text-xs text-[#b9b2a8] bg-[#171614] p-3 rounded-sm border border-[#2b2926]">
                   <p className="text-[#f4f1ec]">// Opaque Object Reference</p>
                   <p>Order {`{ id: 4021, price: 99.50 }`}</p>
                   <p className="text-[#8f887f] text-[11px] mt-1">Pointer heap indirection (unknown overhead)</p>
                 </div>
               ) : (
-                <div className="font-mono text-xs space-y-1 bg-[#171614] p-3 rounded border border-[#9b7ff7]/40">
+                <div className="font-mono text-xs space-y-1 bg-[#171614] p-3 rounded-sm border border-[#9b7ff7]/40">
                   <p className="text-[#22c55e]">// 64-Byte Cache Line Layout</p>
                   <div className="flex items-center justify-between text-[11px]">
                     <span className="text-[#b9b2a8]">0x00: u64 id (8B)</span>
@@ -155,13 +155,13 @@ export const AntiSlopManifesto: React.FC = () => {
                 <div className="flex items-center gap-2">
                   <button
                     onClick={handleSimulateFailure}
-                    className="px-2 py-1 text-[11px] rounded bg-red-950/60 border border-red-800/80 text-red-300 hover:bg-red-900/60 transition-colors"
+                    className="px-2 py-1 text-[11px] rounded-sm bg-red-950/60 border border-red-800/80 text-red-300 hover:bg-red-900/60 transition-colors"
                   >
                     Kill Leader
                   </button>
                   <button
                     onClick={handleResetCluster}
-                    className="p-1 rounded bg-[#1c1b19] border border-[#3a3733] text-[#b9b2a8] hover:text-[#f4f1ec]"
+                    className="p-1 rounded-sm bg-[#1c1b19] border border-[#3a3733] text-[#b9b2a8] hover:text-[#f4f1ec]"
                     title="Reset Cluster"
                   >
                     <RefreshCw className="w-3.5 h-3.5" />
@@ -236,15 +236,15 @@ export const AntiSlopManifesto: React.FC = () => {
               />
 
               <div className="grid grid-cols-3 gap-1 pt-1 text-[11px]">
-                <div className="p-1.5 rounded bg-[#171614] border border-[#2b2926] text-center">
+                <div className="p-1.5 rounded-sm bg-[#171614] border border-[#2b2926] text-center">
                   <span className="text-[#8f887f] block text-[9px]">CONSISTENCY</span>
                   <span className="text-[#f4f1ec] font-bold">{100 - balance}%</span>
                 </div>
-                <div className="p-1.5 rounded bg-[#171614] border border-[#2b2926] text-center">
+                <div className="p-1.5 rounded-sm bg-[#171614] border border-[#2b2926] text-center">
                   <span className="text-[#8f887f] block text-[9px]">THROUGHPUT</span>
                   <span className="text-[#9b7ff7] font-bold">{balance * 120}k rps</span>
                 </div>
-                <div className="p-1.5 rounded bg-[#171614] border border-[#2b2926] text-center">
+                <div className="p-1.5 rounded-sm bg-[#171614] border border-[#2b2926] text-center">
                   <span className="text-[#8f887f] block text-[9px]">LATENCY P99</span>
                   <span className="text-[#22c55e] font-bold">{Math.round(2 + (100 - balance) * 0.18)}ms</span>
                 </div>

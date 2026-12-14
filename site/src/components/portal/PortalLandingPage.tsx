@@ -51,7 +51,7 @@ export const PortalLandingPage: React.FC<PortalLandingPageProps> = ({
   };
 
   return (
-    <div className="min-h-screen bg-[var(--bg-base)] text-[var(--text-primary)] selection:bg-[var(--accent-signal)] selection:text-[var(--bg-base)] font-sans antialiased">
+    <div className="min-h-screen bg-(--bg-base) text-(--text-primary) selection:bg-(--accent-signal) selection:text-(--bg-base) font-sans antialiased">
       {/* Fixed Glass Navigation Header */}
       <PortalNav
         onNavigateSection={handleNavigateSection}

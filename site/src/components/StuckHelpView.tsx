@@ -91,7 +91,7 @@ ${qCode || '// Paste minimal reproducible code snippet here'}
               placeholder="Search code (e.g. CS0103, NullRef)..."
               value={errorSearchQuery}
               onChange={(e) => setErrorSearchQuery(e.target.value)}
-              className="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-violet-500"
+              className="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-hidden focus:ring-2 focus:ring-violet-500"
             />
           </div>
         </div>
@@ -109,7 +109,7 @@ ${qCode || '// Paste minimal reproducible code snippet here'}
               }`}
             >
               <div className="flex items-center justify-between gap-2 mb-2">
-                <span className="font-mono text-xs font-bold px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-violet-600 dark:text-violet-400">
+                <span className="font-mono text-xs font-bold px-2 py-0.5 rounded-sm bg-slate-100 dark:bg-slate-800 text-violet-600 dark:text-violet-400">
                   {err.code}
                 </span>
                 <Badge variant={err.errorType === 'Compiler Error' ? 'purple' : 'warning'}>
@@ -214,7 +214,7 @@ ${qCode || '// Paste minimal reproducible code snippet here'}
                 placeholder="e.g. EF Core DbUpdateException on unique constraint in ASP.NET Core 10"
                 value={qTitle}
                 onChange={(e) => setQTitle(e.target.value)}
-                className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs focus:ring-2 focus:ring-violet-500 focus:outline-none"
+                className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs focus:ring-2 focus:ring-violet-500 focus:outline-hidden"
               />
             </div>
 
@@ -227,7 +227,7 @@ ${qCode || '// Paste minimal reproducible code snippet here'}
                 placeholder="Describe the expected business outcome or feature..."
                 value={qGoal}
                 onChange={(e) => setQGoal(e.target.value)}
-                className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs focus:ring-2 focus:ring-violet-500 focus:outline-none"
+                className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs focus:ring-2 focus:ring-violet-500 focus:outline-hidden"
               />
             </div>
 
@@ -240,7 +240,7 @@ ${qCode || '// Paste minimal reproducible code snippet here'}
                 placeholder="Mention what documentation or steps you already tried..."
                 value={qAttempt}
                 onChange={(e) => setQAttempt(e.target.value)}
-                className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs focus:ring-2 focus:ring-violet-500 focus:outline-none"
+                className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs focus:ring-2 focus:ring-violet-500 focus:outline-hidden"
               />
             </div>
 
@@ -253,7 +253,7 @@ ${qCode || '// Paste minimal reproducible code snippet here'}
                 placeholder="Paste the compiler code or runtime exception message..."
                 value={qActual}
                 onChange={(e) => setQActual(e.target.value)}
-                className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs font-mono focus:ring-2 focus:ring-violet-500 focus:outline-none"
+                className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs font-mono focus:ring-2 focus:ring-violet-500 focus:outline-hidden"
               />
             </div>
 
@@ -266,7 +266,7 @@ ${qCode || '// Paste minimal reproducible code snippet here'}
                 placeholder="Paste the 10-20 lines of code that reproduce the issue..."
                 value={qCode}
                 onChange={(e) => setQCode(e.target.value)}
-                className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs font-mono focus:ring-2 focus:ring-violet-500 focus:outline-none"
+                className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs font-mono focus:ring-2 focus:ring-violet-500 focus:outline-hidden"
               />
             </div>
           </div>

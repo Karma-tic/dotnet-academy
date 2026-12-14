@@ -78,7 +78,7 @@ export const RegionalResourcesView: React.FC = () => {
                   {res.topicsCovered.map((topic, tIdx) => (
                     <span
                       key={tIdx}
-                      className="px-2 py-0.5 bg-slate-100 dark:bg-slate-800 text-[11px] text-slate-600 dark:text-slate-300 rounded"
+                      className="px-2 py-0.5 bg-slate-100 dark:bg-slate-800 text-[11px] text-slate-600 dark:text-slate-300 rounded-sm"
                     >
                       {topic}
                     </span>

@@ -79,7 +79,7 @@ export const AdmissionsSection: React.FC = () => {
         </div>
 
         {/* Direct WhatsApp Advisor Callout Card */}
-        <div className="p-6 sm:p-8 rounded-xl border border-[#2b2926] bg-gradient-to-r from-[#171614] via-[#171614] to-[#1c1b19] shadow-inset-highlight flex flex-col md:flex-row items-center justify-between gap-6">
+        <div className="p-6 sm:p-8 rounded-xl border border-[#2b2926] bg-linear-to-r from-[#171614] via-[#171614] to-[#1c1b19] shadow-inset-highlight flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="space-y-2 max-w-xl text-center md:text-left">
             <span className="font-mono text-xs uppercase tracking-wider text-[#22c55e] font-bold block">
               Direct Engineering Advisory
@@ -97,7 +97,7 @@ export const AdmissionsSection: React.FC = () => {
               href="https://wa.me/919999999999?text=Hi%20Karmatix%2C%20I%20would%20like%20guidance%20on%20which%20track%20best%20fits%20my%20background."
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full sm:w-auto px-6 py-3 bg-[#22c55e] hover:bg-[#16a34a] text-black font-semibold text-sm rounded-full transition-transform active:scale-95 shadow-sm min-h-[44px] flex items-center justify-center gap-2"
+              className="w-full sm:w-auto px-6 py-3 bg-[#22c55e] hover:bg-[#16a34a] text-black font-semibold text-sm rounded-full transition-transform active:scale-95 shadow-xs min-h-[44px] flex items-center justify-center gap-2"
             >
               <MessageSquare className="w-4 h-4 text-black" />
               <span>Connect on WhatsApp (+91)</span>

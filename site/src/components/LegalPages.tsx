@@ -45,7 +45,7 @@ export const LegalPages: React.FC<LegalProps> = ({ page }) => {
               2. Data Stored Exclusively on Your Device
             </h2>
             <p>
-              All course progress—including completed lesson checkboxes, mini-quiz scores, timed mock exam scores, personal notes, bookmarks, and your name on completion certificates—is stored strictly within your browser's local storage (under the key prefix <code className="text-xs bg-slate-100 dark:bg-slate-800 px-1 py-0.5 rounded font-mono">karmatix-dotnet:v1:</code>).
+              All course progress—including completed lesson checkboxes, mini-quiz scores, timed mock exam scores, personal notes, bookmarks, and your name on completion certificates—is stored strictly within your browser's local storage (under the key prefix <code className="text-xs bg-slate-100 dark:bg-slate-800 px-1 py-0.5 rounded-sm font-mono">karmatix-dotnet:v1:</code>).
             </p>
             <p>
               This data never touches our servers. You have complete sovereignty to export your progress as a JSON file or erase it entirely at any time using the "Reset All" button in your dashboard.
@@ -72,7 +72,7 @@ export const LegalPages: React.FC<LegalProps> = ({ page }) => {
               4. External Outbound Links
             </h2>
             <p>
-              Our lessons link to official resources (such as Microsoft Learn, GitHub, and NuGet). When you click an external link, you are subject to the privacy terms of that third-party platform. All outbound links open with <code className="text-xs bg-slate-100 dark:bg-slate-800 px-1 py-0.5 rounded font-mono">rel="noopener noreferrer"</code> to protect your browsing session.
+              Our lessons link to official resources (such as Microsoft Learn, GitHub, and NuGet). When you click an external link, you are subject to the privacy terms of that third-party platform. All outbound links open with <code className="text-xs bg-slate-100 dark:bg-slate-800 px-1 py-0.5 rounded-sm font-mono">rel="noopener noreferrer"</code> to protect your browsing session.
             </p>
           </section>
 
@@ -117,7 +117,7 @@ export const LegalPages: React.FC<LegalProps> = ({ page }) => {
               <strong>Educational Content:</strong> All textual lessons, custom illustrations, curriculum structures, exam questions, and cheat sheets are proprietary property of Karmatix (© 2026 Karmatix. All rights reserved). You may not scrape, republish, or commercialize the course text without express written permission.
             </p>
             <p>
-              <strong>Code Samples:</strong> All compilable project code in the <code className="text-xs bg-slate-100 dark:bg-slate-800 px-1 py-0.5 rounded font-mono">/samples</code> directory is distributed under the permissive <strong>MIT License</strong>. You are free to adapt, modify, and incorporate sample code into commercial enterprise applications.
+              <strong>Code Samples:</strong> All compilable project code in the <code className="text-xs bg-slate-100 dark:bg-slate-800 px-1 py-0.5 rounded-sm font-mono">/samples</code> directory is distributed under the permissive <strong>MIT License</strong>. You are free to adapt, modify, and incorporate sample code into commercial enterprise applications.
             </p>
           </section>
 

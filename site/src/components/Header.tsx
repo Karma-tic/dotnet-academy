@@ -75,7 +75,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenSearch, onToggleSidebar, i
         <div className="flex shrink-0 items-center gap-2">
           <button onClick={onOpenSearch} className="inline-flex h-10 items-center gap-2 rounded-full border border-slate-800 px-3 text-sm text-slate-400 transition-colors hover:border-slate-700 hover:text-slate-100" aria-label="Search">
             <Search className="h-4 w-4" /><span className="hidden md:inline">Search</span>
-            <kbd className="hidden rounded bg-slate-800 px-1.5 py-0.5 font-mono text-[10px] text-slate-400 lg:inline-block">⌘K</kbd>
+            <kbd className="hidden rounded-sm bg-slate-800 px-1.5 py-0.5 font-mono text-[10px] text-slate-400 lg:inline-block">⌘K</kbd>
           </button>
           <button onClick={() => go('home')} className="hidden h-10 items-center gap-2 rounded-full border border-ember/40 bg-ember/10 px-3 text-sm font-medium text-slate-100 transition-colors hover:border-ember/70 md:inline-flex" title={`${pct}% of the course completed`}>
             <span className="relative h-1.5 w-12 overflow-hidden rounded-full bg-slate-800"><span className="absolute inset-y-0 left-0 rounded-full bg-ember" style={{ width: `${pct}%` }} /></span>

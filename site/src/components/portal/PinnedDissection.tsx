@@ -119,7 +119,7 @@ export const PinnedDissection: React.FC = () => {
     <section
       id="mental-models"
       ref={containerRef}
-      className="relative min-h-[100dvh] py-16 lg:py-0 flex items-center border-b border-[#2b2926] bg-[#121110]"
+      className="relative min-h-dvh py-16 lg:py-0 flex items-center border-b border-[#2b2926] bg-[#121110]"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-12">
         {/* Section Header */}
@@ -180,7 +180,7 @@ export const PinnedDissection: React.FC = () => {
               {/* Live Spec Metrics */}
               <div className="grid grid-cols-3 gap-2 pt-4 border-t border-[#2b2926]">
                 {activeChapter.specs.map((s, idx) => (
-                  <div key={idx} className="p-2 rounded bg-[#121110] border border-[#2b2926] text-center font-mono">
+                  <div key={idx} className="p-2 rounded-sm bg-[#121110] border border-[#2b2926] text-center font-mono">
                     <span className="text-[10px] text-[#8f887f] block">{s.label}</span>
                     <span className="text-xs font-bold text-[#9b7ff7]">{s.val}</span>
                   </div>
@@ -206,7 +206,7 @@ export const PinnedDissection: React.FC = () => {
                     <p className="text-xs text-[#b9b2a8] max-w-sm mx-auto">
                       Non-blocking file descriptors waiting on kernel readiness queue. Zero context-switching overhead.
                     </p>
-                    <div className="p-2.5 rounded bg-[#171614] border border-[#2b2926] font-mono text-xs text-[#22c55e]">
+                    <div className="p-2.5 rounded-sm bg-[#171614] border border-[#2b2926] font-mono text-xs text-[#22c55e]">
                       READY SOCKS: 50,000 | TIME SLICE: 0.02ms | THREADS: 1
                     </div>
                   </div>
@@ -219,7 +219,7 @@ export const PinnedDissection: React.FC = () => {
                     <p className="text-xs text-[#b9b2a8] max-w-sm mx-auto">
                       Lock-free circular FIFO memory buffer. When consumer lags, upstream socket reads pause automatically.
                     </p>
-                    <div className="p-2.5 rounded bg-[#171614] border border-[#2b2926] font-mono text-xs text-[#9b7ff7]">
+                    <div className="p-2.5 rounded-sm bg-[#171614] border border-[#2b2926] font-mono text-xs text-[#9b7ff7]">
                       RING FILL: 42% | LOCKLESS CAS OPS: 4.8M/sec | DROPS: 0
                     </div>
                   </div>
@@ -232,7 +232,7 @@ export const PinnedDissection: React.FC = () => {
                     <p className="text-xs text-[#b9b2a8] max-w-sm mx-auto">
                       Append-only sequential disk writes. Group commits guarantee complete transaction persistence through power outage.
                     </p>
-                    <div className="p-2.5 rounded bg-[#171614] border border-[#2b2926] font-mono text-xs text-[#22c55e]">
+                    <div className="p-2.5 rounded-sm bg-[#171614] border border-[#2b2926] font-mono text-xs text-[#22c55e]">
                       FLUSH MODE: O_DIRECT | BATCH SIZE: 4KB | INTEGRITY: 100%
                     </div>
                   </div>

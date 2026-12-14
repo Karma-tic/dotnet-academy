@@ -34,7 +34,7 @@ export const CodeBlock: React.FC<CodeBlockProps> = ({
   const lines = code.trim().split('\n');
 
   return (
-    <div className="my-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-900 text-slate-100 overflow-hidden shadow-sm group">
+    <div className="my-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-900 text-slate-100 overflow-hidden shadow-xs group">
       {/* Header bar */}
       <div className="flex items-center justify-between px-4 py-2 bg-slate-950/80 border-b border-slate-800 text-xs">
         <div className="flex items-center gap-2 text-slate-400">
@@ -53,7 +53,7 @@ export const CodeBlock: React.FC<CodeBlockProps> = ({
               href={`https://github.com/Karma-tic/dotnet-academy/tree/main/samples/${samplePath}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden sm:inline-flex items-center gap-1 text-slate-400 hover:text-violet-300 transition-colors px-2 py-1 rounded hover:bg-slate-800"
+              className="hidden sm:inline-flex items-center gap-1 text-slate-400 hover:text-violet-300 transition-colors px-2 py-1 rounded-sm hover:bg-slate-800"
               title="View full source on GitHub"
             >
               <span>GitHub</span>
@@ -64,7 +64,7 @@ export const CodeBlock: React.FC<CodeBlockProps> = ({
           {canRunLocally && (
             <button
               onClick={() => setShowRunCommand(!showRunCommand)}
-              className="inline-flex items-center gap-1 text-slate-400 hover:text-violet-300 transition-colors px-2 py-1 rounded hover:bg-slate-800"
+              className="inline-flex items-center gap-1 text-slate-400 hover:text-violet-300 transition-colors px-2 py-1 rounded-sm hover:bg-slate-800"
               title="Run locally instructions"
             >
               <Terminal className="w-3.5 h-3.5" />
@@ -74,7 +74,7 @@ export const CodeBlock: React.FC<CodeBlockProps> = ({
 
           <button
             onClick={handleCopy}
-            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-slate-800/80 hover:bg-slate-700 text-slate-300 hover:text-white transition-colors"
+            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm bg-slate-800/80 hover:bg-slate-700 text-slate-300 hover:text-white transition-colors"
             title="Copy code to clipboard"
           >
             {copied ? (
@@ -97,7 +97,7 @@ export const CodeBlock: React.FC<CodeBlockProps> = ({
         <div className="px-4 py-2.5 bg-violet-950/40 border-b border-violet-900/50 text-xs text-violet-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
             <span className="font-semibold text-white">To run locally: </span>
-            <code className="bg-slate-900 px-2 py-0.5 rounded text-violet-300 font-mono">
+            <code className="bg-slate-900 px-2 py-0.5 rounded-sm text-violet-300 font-mono">
               dotnet run {samplePath ? `--project samples/${samplePath}` : ''}
             </code>
           </div>

@@ -76,7 +76,7 @@ export const StudyPlanner: React.FC<StudyPlannerProps> = ({
                     {item.days} Days
                   </span>
                   {isSelected && (
-                    <span className="text-xs font-semibold px-2 py-0.5 rounded bg-violet-600 text-white">
+                    <span className="text-xs font-semibold px-2 py-0.5 rounded-sm bg-violet-600 text-white">
                       Active Plan
                     </span>
                   )}
@@ -94,7 +94,7 @@ export const StudyPlanner: React.FC<StudyPlannerProps> = ({
       </div>
 
       {/* Current Pace Summary */}
-      <Card className="bg-gradient-to-r from-violet-500/5 via-slate-50 to-violet-500/5 dark:from-violet-950/30 dark:via-slate-900 dark:to-violet-950/30 border-violet-200 dark:border-violet-900/60 p-6">
+      <Card className="bg-linear-to-r from-violet-500/5 via-slate-50 to-violet-500/5 dark:from-violet-950/30 dark:via-slate-900 dark:to-violet-950/30 border-violet-200 dark:border-violet-900/60 p-6">
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 text-center sm:text-left">
           <div className="space-y-1">
             <span className="text-xs text-slate-500 dark:text-slate-400 flex items-center justify-center sm:justify-start gap-1">
